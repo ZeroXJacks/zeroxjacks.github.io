@@ -77,7 +77,7 @@ html[lang="ar"] h1{line-height:1.24;letter-spacing:0;max-width:none}
 .statnote{font-size:12px;color:var(--ink-3);margin-block-start:12px;max-width:66ch;text-align:start}
 .head-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-block-start:16px;font-size:12.5px;color:var(--ink-3)}
 .head-links a{text-decoration:none;color:var(--ink-2);border-bottom:1px solid var(--line-2);padding-bottom:1px}
-.head-links a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.head-links a:hover{color:var(--ink);border-bottom-color:transparent}
 
 /* ---------- ledger ---------- */
 .ledger-wrap{padding-block:34px 0}
@@ -104,7 +104,7 @@ ol.rows{list-style:none}
 .id{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;font-size:13.5px;font-weight:500;
   color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 a.id{border-bottom:1px solid var(--line-2)}
-a.id:hover{border-bottom-color:var(--ink)}
+a.id:hover{border-bottom-color:transparent}
 .proj{font-size:12px;color:var(--ink-3)}
 .row h3{font-size:16px;line-height:1.5;font-weight:600;color:var(--ink);margin-block-start:5px;
   max-width:62ch;text-align:start}
@@ -113,7 +113,7 @@ a.id:hover{border-bottom-color:var(--ink)}
 .row p.src{display:flex;flex-wrap:wrap;gap:3px 16px;margin-block-start:7px;text-align:start}
 .row p.src a{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate;font-size:11px;
   color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);word-break:break-all}
-.row p.src a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.row p.src a:hover{color:var(--ink);border-bottom-color:transparent}
 .row p.src .u{display:none}
 .row p.src .plain{font-size:11.5px;color:var(--ink-3)}
 
@@ -124,7 +124,7 @@ a.id:hover{border-bottom-color:var(--ink)}
 .site-foot p{font-size:12px;line-height:1.85;color:var(--ink-3);max-width:58ch;text-align:start}
 .dl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin-block-end:14px}
 .dl a{text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;color:var(--ink-2)}
-.dl a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.dl a:hover{color:var(--ink);border-bottom-color:transparent}
 .foot-meta{font-family:var(--font-mono);font-size:11px;color:var(--ink-3);line-height:2;
   text-align:start}
 
@@ -144,6 +144,34 @@ a.id:hover{border-bottom-color:var(--ink)}
   .foot-grid{grid-template-columns:1fr;gap:22px}
   .print-btn{display:none}
 }
+
+/* ---------- motion ----------
+   The page is complete and readable without this: the .rise elements are
+   only hidden when html.js is set (by a two-line inline script), and the
+   script reveals everything on load, on scroll, and on a 2s safety timer. */
+html.js .rise{opacity:0;transform:translateY(9px)}
+html.js .rise.in{opacity:1;transform:none;
+  transition:opacity .32s ease-out var(--d,0ms),transform .38s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+
+body{transition:opacity .15s linear}
+html.switching body{opacity:0}
+
+/* links: a hairline draws in from the start edge over the resting rule */
+a.id,.head-links a,.dl a,.row p.src a{
+  background-image:linear-gradient(var(--ink),var(--ink));
+  background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;
+  background-size:0% 1px;background-position:0 100%;
+  transition:background-size .3s cubic-bezier(.2,.7,.2,1),border-bottom-color .3s linear}
+a.id:hover,.head-links a:hover,.dl a:hover,.row p.src a:hover{
+  background-size:100% 1px;border-bottom-color:transparent}
+html[lang="ar"] .dl a{background-position:100% 100%}
+
+/* a month heading that has pinned gains weight and a darker hairline */
+.mhead{border-bottom-color:var(--line-2);transition:border-bottom-color .18s linear}
+.mhead .m,.mhead .c{transition:color .18s linear}
+.mhead.pinned{border-bottom-color:var(--ink-3)}
+.mhead.pinned .m{color:var(--ink)}
+.mhead.pinned .c{color:var(--ink);font-weight:600}
 
 /* ---------- print ---------- */
 @page{size:A4;margin:15mm 14mm 16mm}
@@ -182,4 +210,19 @@ a.id:hover{border-bottom-color:var(--ink)}
   .foot-meta{margin-block-start:3mm}
   .site-foot p{font-size:8pt;max-width:none}
   a{color:#000;text-decoration:none}
+}
+
+/* ---------- motion off: print, and reduced motion ---------- */
+@media print{
+  html.js .rise{opacity:1!important;transform:none!important;transition:none!important}
+  body{opacity:1!important;transition:none!important}
+  a.id,.head-links a,.dl a,.row p.src a{background-image:none;background-size:0 0}
+  .mhead{border-bottom-color:var(--line-2)!important}
+  .mhead.pinned .m{color:var(--ink-2)!important}
+  .mhead.pinned .c{color:var(--ink-3)!important;font-weight:400!important}
+}
+@media (prefers-reduced-motion: reduce){
+  html.js .rise{opacity:1;transform:none;transition:none}
+  body{transition:none}
+  a.id,.head-links a,.dl a,.row p.src a,.mhead,.mhead .m,.mhead .c{transition:none}
 }
