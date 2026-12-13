@@ -14,8 +14,8 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var asPrint = window.matchMedia('print');
   var titles = {
-    ar: 'إبراهيم زين | سجل الأعمال',
-    en: 'Ibrahim Zein | Record of work'
+    ar: 'إبراهيم زين (Ibrahim Zein) — سجل الأعمال',
+    en: 'Ibrahim Zein — Record of work'
   };
 
   function read() {
