@@ -111,7 +111,7 @@
       }
 
       /* month headings: mark the one that has pinned under the header */
-      var heads = document.querySelectorAll('.mhead');
+      var heads = document.querySelectorAll('.sec-head');
       var siteHead = document.querySelector('.site-head');
       var queued = false;
 
