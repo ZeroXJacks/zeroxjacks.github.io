@@ -1,81 +1,19 @@
-/* Language switch and motion for the record page.
+/* Motion and the print button for the record page.
 
-   Both languages are in the markup; html[lang] decides which one shows.
-   ?lang=en / ?lang=ar wins (used when rendering the PDF), then the last
-   choice, then Arabic.
-
-   Motion is additive. Nothing here is needed to read the page: the inline
-   script in <head> only sets html.js, and every reveal has a fallback, so
-   with this file blocked the page renders complete. */
+   Each language is a real page now: Arabic at /, English at /en/, and the
+   switcher in the header is a plain link between them, so the language
+   works with this file blocked. Nothing here is needed to read the page:
+   the inline script in <head> only sets html.js, and every reveal has a
+   fallback, so with this file blocked the page renders complete. */
 (function () {
-  var KEY = 'iz-record-lang';
   var root = document.documentElement;
-  var buttons = document.querySelectorAll('[data-lang]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var asPrint = window.matchMedia('print');
-  var titles = {
-    ar: 'إبراهيم زين (Ibrahim Zein) — سجل الأعمال',
-    en: 'Ibrahim Zein — Record of work'
-  };
-
-  function read() {
-    var m = /[?&]lang=(ar|en)\b/.exec(window.location.search);
-    if (m) return m[1];
-    try {
-      var saved = window.localStorage.getItem(KEY);
-      if (saved === 'ar' || saved === 'en') return saved;
-    } catch (e) {}
-    return 'ar';
-  }
-
-  function set(lang, remember) {
-    root.setAttribute('lang', lang);
-    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-    document.title = titles[lang];
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-lang') === lang));
-    }
-    if (remember) {
-      try { window.localStorage.setItem(KEY, lang); } catch (e) {}
-    }
-  }
-
-  /* ---- language switch: cross-fade, then swap, keeping the reader's place ---- */
-  var switching = false;
-
-  function apply(lang) {
-    if (lang === root.getAttribute('lang')) return;
-    if (reduce.matches || asPrint.matches || switching) { set(lang, true); return; }
-    switching = true;
-    var y = window.pageYOffset;
-    root.classList.add('switching');
-    window.setTimeout(function () {
-      set(lang, true);
-      window.scrollTo(0, y);
-      window.setTimeout(function () {
-        root.classList.remove('switching');
-        switching = false;
-      }, 40);
-    }, 150);
-    /* the page must never be left faded out */
-    window.setTimeout(function () {
-      root.classList.remove('switching');
-      switching = false;
-    }, 900);
-  }
-
-  for (var i = 0; i < buttons.length; i++) {
-    buttons[i].addEventListener('click', function () {
-      apply(this.getAttribute('data-lang'));
-    });
-  }
 
   var printBtn = document.querySelector('.print-btn');
   if (printBtn) {
     printBtn.addEventListener('click', function () { window.print(); });
   }
-
-  set(read(), false);
 
   /* ---- motion ---- */
   var calm = reduce.matches || !('IntersectionObserver' in window);

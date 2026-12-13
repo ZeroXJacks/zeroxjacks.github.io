@@ -8,6 +8,9 @@
 <meta name="author" content="Ibrahim Zein">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://zeroxjacks.github.io/">
+<link rel="alternate" hreflang="ar" href="https://zeroxjacks.github.io/">
+<link rel="alternate" hreflang="en" href="https://zeroxjacks.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://zeroxjacks.github.io/">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F2EEE4">
 <meta property="og:type" content="profile">
@@ -27,7 +30,7 @@
 <meta name="twitter:description" content="سجل أعمال إبراهيم زين (Ibrahim Zein / ZeroXJacks): 18 ثغرة منشورة باعتماده، ونشرات أمنية، وحلول IBM Ponder This، وإضافة في OEIS. كل بند مربوط بسجله العام.">
 <meta name="twitter:image" content="https://zeroxjacks.github.io/og.png">
 <meta name="twitter:image:alt" content="Ibrahim Zein — record of work: 18 published CVEs, 3 advisories, 2 IBM Ponder This, 1 OEIS entry, 3 shipped projects.">
-<link rel="alternate" type="application/pdf" href="iz-record-ar.pdf" title="The whole record, PDF in Arabic">
+<link rel="alternate" type="application/pdf" href="iz-record-ar.pdf" title="The record, PDF in Arabic">
 <link rel="alternate" type="application/pdf" href="iz-record-en.pdf" title="The record, PDF in English">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add("js")</script>
@@ -56,10 +59,7 @@
    "url": "https://zeroxjacks.github.io/",
    "name": "إبراهيم زين (Ibrahim Zein) — سجل الأعمال",
    "description": "سجل أعمال إبراهيم زين (Ibrahim Zein / ZeroXJacks): 18 ثغرة منشورة باعتماده، ونشرات أمنية، وحلول IBM Ponder This، وإضافة في OEIS. كل بند مربوط بسجله العام.",
-   "inLanguage": [
-    "ar",
-    "en"
-   ],
+   "inLanguage": "ar",
    "isPartOf": {
     "@type": "WebSite",
     "@id": "https://zeroxjacks.github.io/#site"
@@ -516,7 +516,10 @@
    "@id": "https://zeroxjacks.github.io/#site",
    "url": "https://zeroxjacks.github.io/",
    "name": "Ibrahim Zein — Record of work",
-   "inLanguage": "ar",
+   "inLanguage": [
+    "ar",
+    "en"
+   ],
    "publisher": {
     "@id": "https://zeroxjacks.github.io/#person"
    }
@@ -524,7 +527,6 @@
  ]
 }
 </script>
-
 </head>
 <body>
 
@@ -534,53 +536,44 @@
   <div class="wrap head-in">
     <a class="lockup" href="#top">Ibrahim Zein <span>/ record</span></a>
     <div class="head-end">
-      <button class="print-btn" type="button"><span class="ar">طباعة</span><span class="en">Print</span></button>
-      <div class="lang" role="group" aria-label="اللغة / Language">
-        <button type="button" data-lang="ar" aria-pressed="true">العربية</button>
-        <button type="button" data-lang="en" aria-pressed="false">English</button>
-      </div>
+      <button class="print-btn" type="button">طباعة</button>
+      <nav class="lang" aria-label="اللغة"><a href="./" hreflang="ar" lang="ar" aria-current="page">العربية</a><a href="en/" hreflang="en" lang="en">English</a></nav>
     </div>
   </div>
 </header>
 
 <main id="top">
   <section class="masthead wrap">
-    <p class="kicker rise"><span class="ar">سجل الأعمال</span><span class="en">Record of work</span></p>
-    <h1 class="rise"><span class="ar">إبراهيم زين</span><span class="en">Ibrahim Zein</span></h1>
-    <p class="role rise">
-      <span class="ar">باحث أمني مستقل</span>
-      <span class="en">Independent security researcher</span>
-    </p>
+    <p class="kicker rise">سجل الأعمال</p>
+    <h1 class="rise">إبراهيم زين</h1>
+    <p class="role rise">باحث أمني مستقل</p>
     <div class="stats rise">
-        <div class="stat"><b class="mono">18</b><span><span><span class="ar" lang="ar">ثغرة منشورة</span><span class="en" lang="en">published CVEs</span></span></span></div>
-        <div class="stat"><b class="mono">3</b><span><span><span class="ar" lang="ar">نشرة بدون CVE</span><span class="en" lang="en">advisories, no CVE</span></span></span></div>
-        <div class="stat"><b class="mono">2</b><span><span><span class="ar" lang="ar">IBM Ponder This</span><span class="en" lang="en">IBM Ponder This</span></span></span></div>
-        <div class="stat"><b class="mono">1</b><span><span><span class="ar" lang="ar">إضافة OEIS معتمدة</span><span class="en" lang="en">OEIS entry, approved</span></span></span></div>
-        <div class="stat"><b class="mono">3</b><span><span><span class="ar" lang="ar">مشروع منشور</span><span class="en" lang="en">shipped projects</span></span></span></div>
+        <div class="stat"><b class="mono">18</b><span>ثغرة منشورة</span></div>
+        <div class="stat"><b class="mono">3</b><span>نشرة بدون CVE</span></div>
+        <div class="stat"><b class="mono">2</b><span>IBM Ponder This</span></div>
+        <div class="stat"><b class="mono">1</b><span>إضافة OEIS معتمدة</span></div>
+        <div class="stat"><b class="mono">3</b><span>مشروع منشور</span></div>
     </div>
-    <p class="statnote rise">
-      <span class="ar">الثغرات موزّعة على GitHub وJoomla وMautic وCIRCL. كل بند تحت تحته رابطه.</span>
-      <span class="en">The CVEs are spread across GitHub, Joomla, Mautic and CIRCL. Every entry carries its link.</span>
-    </p>
+    <p class="statnote rise">الثغرات موزّعة على GitHub وJoomla وMautic وCIRCL. كل بند تحت تحته رابطه.</p>
     <div class="head-links rise">
       <a href="https://github.com/ZeroXJacks">github.com/ZeroXJacks</a>
       <a href="https://oeis.org/A053773">oeis.org/A053773</a>
       <a href="mailto:zeroxjacks@gmail.com">zeroxjacks@gmail.com</a>
-      <span class="ar">آخر تحديث <span class="mono">2026-12-13</span></span><span class="en">last updated <span class="mono">2026-12-13</span></span>
+      <span>آخر تحديث <span class="mono">2026-12-13</span></span>
     </div>
   </section>
 
   <div class="ledger-wrap wrap" id="ledger">
     <section class="month">
-      <h2 class="mhead"><span class="m"><span><span class="ar" lang="ar">ديسمبر 2026</span><span class="en" lang="en">December 2026</span></span></span><span class="c"><span><span class="ar" lang="ar">5 بنود</span><span class="en" lang="en">5 entries</span></span></span></h2>
+      <h2 class="mhead"><span class="m">ديسمبر 2026</span><span class="c">5 بنود</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-12-11">2026-12-11</time></div>
         <div class="type">Advisory</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/OpenDuck-Research/Tml/security/advisories/GHSA-pp89-8c5j-2rqp">GHSA-pp89-8c5j-2rqp</a><span class="proj">Tml</span></p>
-          <h3><span><span class="ar" lang="ar">تجاوز مسار بهارد لينك في <span class="mono">_safe_extract()</span></span><span class="en" lang="en">Hard-link path traversal in <span class="mono">_safe_extract()</span></span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">نشرة منشورة بدون رقم CVE، والاعتماد فيها: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Published without a CVE number. The credit line reads <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>تجاوز مسار بهارد لينك في <span class="mono">_safe_extract()</span></h3>
+          <p class="d">نشرة منشورة بدون رقم CVE، والاعتماد فيها: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/OpenDuck-Research/Tml/security/advisories/GHSA-pp89-8c5j-2rqp">github.com/OpenDuck-Research/Tml</a><span class="u">https://github.com/OpenDuck-Research/Tml/security/advisories/GHSA-pp89-8c5j-2rqp</span></p>
         </div>
       </li>
@@ -589,8 +582,8 @@
         <div class="type">Code</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://traceon-two.vercel.app">traceon-two.vercel.app</a><span class="proj">Traceon</span></p>
-          <h3><span><span class="ar" lang="ar">كل رابط بيتقاس قبل ما حد يفتحه، والموافقة متقسّمة باب باب</span><span class="en" lang="en">Every link is measured before it is opened, with consent split by category</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">تطبيق ويب لاستخبارات الروابط: الصورة الآلية بتقول حدودها بنفسها، والموافقة متقسّمة باب باب، والأدوار بيحددها الأدمن.</span><span class="en" lang="en">A web app for link intelligence: the snapshot states its own limits, consent is split by category, and roles are set by an administrator.</span></span></p>
+          <h3>كل رابط بيتقاس قبل ما حد يفتحه، والموافقة متقسّمة باب باب</h3>
+          <p class="d">تطبيق ويب لاستخبارات الروابط: الصورة الآلية بتقول حدودها بنفسها، والموافقة متقسّمة باب باب، والأدوار بيحددها الأدمن.</p>
           <p class="src"><a href="https://traceon-two.vercel.app">traceon-two.vercel.app</a><span class="u">https://traceon-two.vercel.app</span></p>
         </div>
       </li>
@@ -599,8 +592,8 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://vulnerability.circl.lu/disclosure/161b9ff5-62fa-46f8-9658-02bfe7a5b58d">CVE-2026-146430</a><span class="proj">Lookyloo · CIRCL</span></p>
-          <h3><span><span class="ar" lang="ar">نقطة <span class="mono">CapturePrivate</span> كانت بتدي مفاتيح وصول جديدة لصور محفوظة خاصة أصلاً</span><span class="en" lang="en">The <span class="mono">CapturePrivate</span> endpoint re-issued access seeds for captures that were already private</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">من غير ما تتأكد مين اللي بيطلب. منشورة من CIRCL والاعتماد فيها: @zeroxjacks.</span><span class="en" lang="en">Without checking who was asking. Published by CIRCL with the credit line @zeroxjacks.</span></span></p>
+          <h3>نقطة <span class="mono">CapturePrivate</span> كانت بتدي مفاتيح وصول جديدة لصور محفوظة خاصة أصلاً</h3>
+          <p class="d">من غير ما تتأكد مين اللي بيطلب. منشورة من CIRCL والاعتماد فيها: @zeroxjacks.</p>
           <p class="src"><a href="https://vulnerability.circl.lu/disclosure/161b9ff5-62fa-46f8-9658-02bfe7a5b58d">vulnerability.circl.lu</a><span class="u">https://vulnerability.circl.lu/disclosure/161b9ff5-62fa-46f8-9658-02bfe7a5b58d</span></p>
         </div>
       </li>
@@ -609,8 +602,8 @@
         <div class="type">Math</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://research.ibm.com/blog/ponder-this-december-2026">Big Fish</a><span class="proj">IBM Research · Ponder This</span></p>
-          <h3><span><span class="ar" lang="ar">Ponder This ديسمبر 2026: Big Fish</span><span class="en" lang="en">Ponder This, December 2026: Big Fish</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">اسمه في قائمة الحلول الصحيحة للتحدي، بتاريخ 2 ديسمبر 2026، من غير نجمة البونس.</span><span class="en" lang="en">Listed among the solvers for the December 2026 challenge, dated 2 December 2026. His line carries no bonus asterisk.</span></span></p>
+          <h3>Ponder This ديسمبر 2026: Big Fish</h3>
+          <p class="d">اسمه في قائمة الحلول الصحيحة للتحدي، بتاريخ 2 ديسمبر 2026، من غير نجمة البونس.</p>
           <p class="src"><a href="https://research.ibm.com/blog/ponder-this-december-2026">research.ibm.com · ponder-this-december-2026</a><span class="u">https://research.ibm.com/blog/ponder-this-december-2026</span></p>
         </div>
       </li>
@@ -619,23 +612,23 @@
         <div class="type">Code</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/ZeroXJacks/jx-forensics">0.9.3</a><span class="proj">JX Forensics</span></p>
-          <h3><span><span class="ar" lang="ar">استرجاع ملفات NTFS ممسوحة، ومعاه إثبات إن البيانات لسه موجودة قبل الاستخراج</span><span class="en" lang="en">NTFS deleted-file recovery that shows what a file was, and whether its data survived, before anything is extracted</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">بيقرأ جدول MFT ويبني المسار الأصلي من سجل USN، فبيقول الملف كان فين حتى لو الفولدر نفسه اتشال. النسخة المجانية مفتوحة المصدر، Apache-2.0، ويندوز ولينكس.</span><span class="en" lang="en">Reads the MFT and rebuilds the original path from the USN journal, so it can say where a file lived even after the folder itself was deleted. Free edition, Apache-2.0, Windows and Linux.</span></span></p>
+          <h3>استرجاع ملفات NTFS ممسوحة، ومعاه إثبات إن البيانات لسه موجودة قبل الاستخراج</h3>
+          <p class="d">بيقرأ جدول MFT ويبني المسار الأصلي من سجل USN، فبيقول الملف كان فين حتى لو الفولدر نفسه اتشال. النسخة المجانية مفتوحة المصدر، Apache-2.0، ويندوز ولينكس.</p>
           <p class="src"><a href="https://github.com/ZeroXJacks/jx-forensics">github.com/ZeroXJacks/jx-forensics</a><span class="u">https://github.com/ZeroXJacks/jx-forensics</span><a href="https://jx-forensics.pages.dev/">jx-forensics.pages.dev</a><span class="u">https://jx-forensics.pages.dev/</span></p>
         </div>
       </li>
       </ol>
     </section>
     <section class="month">
-      <h2 class="mhead"><span class="m"><span><span class="ar" lang="ar">نوفمبر 2026</span><span class="en" lang="en">November 2026</span></span></span><span class="c"><span><span class="ar" lang="ar">3 بنود</span><span class="en" lang="en">3 entries</span></span></span></h2>
+      <h2 class="mhead"><span class="m">نوفمبر 2026</span><span class="c">3 بنود</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-11-30">2026-11-30</time></div>
         <div class="type">Code</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/een-oss/Ara">een-oss/Ara</a><span class="proj">ARA</span></p>
-          <h3><span><span class="ar" lang="ar">مساعد عربي بيشغّل الموديل على الموبايل أوفلاين</span><span class="en" lang="en">An Arabic-first assistant that runs the model on the phone, offline</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">نواة Rust وطبقة Kotlin/Compose رقيقة فوقها. الكود منشور على GitHub، ومعاه إصدارات APK موسومة.</span><span class="en" lang="en">A Rust core with a thin Kotlin/Compose layer above it. Source is public on GitHub, with tagged APK builds.</span></span></p>
+          <h3>مساعد عربي بيشغّل الموديل على الموبايل أوفلاين</h3>
+          <p class="d">نواة Rust وطبقة Kotlin/Compose رقيقة فوقها. الكود منشور على GitHub، ومعاه إصدارات APK موسومة.</p>
           <p class="src"><a href="https://github.com/een-oss/Ara">github.com/een-oss/Ara</a><span class="u">https://github.com/een-oss/Ara</span></p>
         </div>
       </li>
@@ -644,8 +637,8 @@
         <div class="type">Math</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://research.ibm.com/blog/ponder-this-november-2026">The SumSum</a><span class="proj">IBM Research · Ponder This</span></p>
-          <h3><span><span class="ar" lang="ar">Ponder This نوفمبر 2026: The SumSum</span><span class="en" lang="en">Ponder This, November 2026: The SumSum</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">اسمه في قائمة الحلول الصحيحة للتحدي، بتاريخ 29 نوفمبر 2026، وعلى سطره نجمة البونس.</span><span class="en" lang="en">Listed among the solvers for the November 2026 challenge, dated 29 November 2026, with the bonus asterisk on his line.</span></span></p>
+          <h3>Ponder This نوفمبر 2026: The SumSum</h3>
+          <p class="d">اسمه في قائمة الحلول الصحيحة للتحدي، بتاريخ 29 نوفمبر 2026، وعلى سطره نجمة البونس.</p>
           <p class="src"><a href="https://research.ibm.com/blog/ponder-this-november-2026">research.ibm.com · ponder-this-november-2026</a><span class="u">https://research.ibm.com/blog/ponder-this-november-2026</span></p>
         </div>
       </li>
@@ -654,38 +647,38 @@
         <div class="type">Math</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://oeis.org/A053773">A053773</a><span class="proj">OEIS</span></p>
-          <h3><span><span class="ar" lang="ar">إضافة a(12) إلى a(15) وصيغة لعدد مصفوفات n×n الثنائية اللي X^8 = I فيها</span><span class="en" lang="en">a(12) to a(15) and a formula for the number of n×n binary matrices with X^8 = I</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الصفحة معتمدة، والاعتماد على الإضافة في EXTENSIONS وعلى الصيغة في FORMULA باسمه.</span><span class="en" lang="en">The entry is approved; EXTENSIONS credits the extension and FORMULA credits the formula to him.</span></span></p>
+          <h3>إضافة a(12) إلى a(15) وصيغة لعدد مصفوفات n×n الثنائية اللي X^8 = I فيها</h3>
+          <p class="d">الصفحة معتمدة، والاعتماد على الإضافة في EXTENSIONS وعلى الصيغة في FORMULA باسمه.</p>
           <p class="src"><a href="https://oeis.org/A053773">oeis.org/A053773</a><span class="u">https://oeis.org/A053773</span></p>
         </div>
       </li>
       </ol>
     </section>
     <section class="month">
-      <h2 class="mhead"><span class="m"><span><span class="ar" lang="ar">أكتوبر 2026</span><span class="en" lang="en">October 2026</span></span></span><span class="c"><span><span class="ar" lang="ar">بند واحد</span><span class="en" lang="en">1 entry</span></span></span></h2>
+      <h2 class="mhead"><span class="m">أكتوبر 2026</span><span class="c">بند واحد</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-10-26">2026-10-26</time></div>
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/mautic/mautic/security/advisories/GHSA-5mm3-3g7p-9868">CVE-2026-115196</a><span class="proj">Mautic</span></p>
-          <h3><span><span class="ar" lang="ar">تحويل مفتوح في نقطة إرسال الفورم العام</span><span class="en" lang="en">Open redirect in the public form submission endpoint</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد كمكتشف مع اثنين غير.</span><span class="en" lang="en">Credited as a finder alongside two other reporters.</span></span></p>
+          <h3>تحويل مفتوح في نقطة إرسال الفورم العام</h3>
+          <p class="d">الاعتماد كمكتشف مع اثنين غير.</p>
           <p class="src"><a href="https://github.com/mautic/mautic/security/advisories/GHSA-5mm3-3g7p-9868">github.com/mautic/mautic</a><span class="u">https://github.com/mautic/mautic/security/advisories/GHSA-5mm3-3g7p-9868</span></p>
         </div>
       </li>
       </ol>
     </section>
     <section class="month">
-      <h2 class="mhead"><span class="m"><span><span class="ar" lang="ar">سبتمبر 2026</span><span class="en" lang="en">September 2026</span></span></span><span class="c"><span><span class="ar" lang="ar">بندان</span><span class="en" lang="en">2 entries</span></span></span></h2>
+      <h2 class="mhead"><span class="m">سبتمبر 2026</span><span class="c">بندان</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-09-29">2026-09-29</time></div>
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/nodemailer/nodemailer/security/advisories/GHSA-g57g-f23g-4646">CVE-2026-100699</a><span class="proj">Nodemailer</span></p>
-          <h3><span><span class="ar" lang="ar">مستلم ظرف مشوّه من تحليل تعليقات RFC 5322</span><span class="en" lang="en">A malformed envelope recipient produced by RFC 5322 comment parsing</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">نشرة منشورة، والاعتماد فيها: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Published advisory, credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>مستلم ظرف مشوّه من تحليل تعليقات RFC 5322</h3>
+          <p class="d">نشرة منشورة، والاعتماد فيها: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/nodemailer/nodemailer/security/advisories/GHSA-g57g-f23g-4646">github.com/nodemailer/nodemailer</a><span class="u">https://github.com/nodemailer/nodemailer/security/advisories/GHSA-g57g-f23g-4646</span></p>
         </div>
       </li>
@@ -694,23 +687,23 @@
         <div class="type">Advisory</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/johannschopplich/nuxt-api-party/security/advisories/GHSA-mwv3-j49v-jfp2">GHSA-mwv3-j49v-jfp2</a><span class="proj">nuxt-api-party</span></p>
-          <h3><span><span class="ar" lang="ar">SSRF وتسريب اعتمادات من مسار بروكسي طبقة الـfetch قرأته كمسار مطلق</span><span class="en" lang="en">SSRF and credential leak through a proxy path the fetch layer read as absolute</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">نشرة منشورة بدون رقم CVE، والاعتماد فيها: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Published without a CVE number; credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>SSRF وتسريب اعتمادات من مسار بروكسي طبقة الـfetch قرأته كمسار مطلق</h3>
+          <p class="d">نشرة منشورة بدون رقم CVE، والاعتماد فيها: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/johannschopplich/nuxt-api-party/security/advisories/GHSA-mwv3-j49v-jfp2">github.com/johannschopplich/nuxt-api-party</a><span class="u">https://github.com/johannschopplich/nuxt-api-party/security/advisories/GHSA-mwv3-j49v-jfp2</span></p>
         </div>
       </li>
       </ol>
     </section>
     <section class="month">
-      <h2 class="mhead"><span class="m"><span><span class="ar" lang="ar">أغسطس 2026</span><span class="en" lang="en">August 2026</span></span></span><span class="c"><span><span class="ar" lang="ar">3 بنود</span><span class="en" lang="en">3 entries</span></span></span></h2>
+      <h2 class="mhead"><span class="m">أغسطس 2026</span><span class="c">3 بنود</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-08">2026-08</time></div>
         <div class="type">Advisory</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-qq4p-5m6w-ww57">GHSA-qq4p-5m6w-ww57</a><span class="proj">nginx-ui</span></p>
-          <h3><span><span class="ar" lang="ar">سر العقدة كان بيتسرب في لوجات وصول nginx عن طريق مصادقة في الـquery string</span><span class="en" lang="en">The node secret leaked into nginx access logs through query-string authentication</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">نشرة منشورة بدون رقم CVE، والاعتماد فيها: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Published without a CVE number; credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>سر العقدة كان بيتسرب في لوجات وصول nginx عن طريق مصادقة في الـquery string</h3>
+          <p class="d">نشرة منشورة بدون رقم CVE، والاعتماد فيها: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-qq4p-5m6w-ww57">github.com/0xJacky/nginx-ui</a><span class="u">https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-qq4p-5m6w-ww57</span></p>
         </div>
       </li>
@@ -719,8 +712,8 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/nltk/nltk/security/advisories/GHSA-72r2-7mfr-5xr9">CVE-2026-65915</a><span class="proj">NLTK</span></p>
-          <h3><span><span class="ar" lang="ar">فحص الساندبوكس في <span class="mono">FileSystemPathPointer.open()</span> كان بيقارن المسار بنفسه</span><span class="en" lang="en">The sandbox check in <span class="mono">FileSystemPathPointer.open()</span> compared a path to itself</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">فحص ميت، فمكانش بيرفض أي مسار: قراءة ملفات عشوائية. الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">A dead check that refused nothing: arbitrary file read. Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>فحص الساندبوكس في <span class="mono">FileSystemPathPointer.open()</span> كان بيقارن المسار بنفسه</h3>
+          <p class="d">فحص ميت، فمكانش بيرفض أي مسار: قراءة ملفات عشوائية. الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/nltk/nltk/security/advisories/GHSA-72r2-7mfr-5xr9">github.com/nltk/nltk</a><span class="u">https://github.com/nltk/nltk/security/advisories/GHSA-72r2-7mfr-5xr9</span></p>
         </div>
       </li>
@@ -729,38 +722,38 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/nltk/nltk/security/advisories/GHSA-rf74-v2fm-23pw">CVE-2026-66393</a><span class="proj">NLTK</span></p>
-          <h3><span><span class="ar" lang="ar">تكرار غير محدود في <span class="mono">JSONTaggedDecoder.decode_obj()</span></span><span class="en" lang="en">Unbounded recursion in <span class="mono">JSONTaggedDecoder.decode_obj()</span></span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">تعطيل خدمة. الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Denial of service. Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>تكرار غير محدود في <span class="mono">JSONTaggedDecoder.decode_obj()</span></h3>
+          <p class="d">تعطيل خدمة. الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/nltk/nltk/security/advisories/GHSA-rf74-v2fm-23pw">github.com/nltk/nltk</a><span class="u">https://github.com/nltk/nltk/security/advisories/GHSA-rf74-v2fm-23pw</span></p>
         </div>
       </li>
       </ol>
     </section>
     <section class="month">
-      <h2 class="mhead"><span class="m"><span><span class="ar" lang="ar">يوليو 2026</span><span class="en" lang="en">July 2026</span></span></span><span class="c"><span><span class="ar" lang="ar">بند واحد</span><span class="en" lang="en">1 entry</span></span></span></h2>
+      <h2 class="mhead"><span class="m">يوليو 2026</span><span class="c">بند واحد</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-07-10">2026-07-10</time></div>
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/grokability/snipe-it/security/advisories/GHSA-w7qw-5wfv-gwx9">CVE-2026-55481</a><span class="proj">Snipe-IT</span></p>
-          <h3><span><span class="ar" lang="ar">حقن CSS من إعداد العلامة <span class="mono">header_color</span></span><span class="en" lang="en">CSS injection through the <span class="mono">header_color</span> branding setting</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>حقن CSS من إعداد العلامة <span class="mono">header_color</span></h3>
+          <p class="d">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/grokability/snipe-it/security/advisories/GHSA-w7qw-5wfv-gwx9">github.com/grokability/snipe-it</a><span class="u">https://github.com/grokability/snipe-it/security/advisories/GHSA-w7qw-5wfv-gwx9</span></p>
         </div>
       </li>
       </ol>
     </section>
     <section class="month">
-      <h2 class="mhead"><span class="m"><span><span class="ar" lang="ar">مايو 2026</span><span class="en" lang="en">May 2026</span></span></span><span class="c"><span><span class="ar" lang="ar">5 بنود</span><span class="en" lang="en">5 entries</span></span></span></h2>
+      <h2 class="mhead"><span class="m">مايو 2026</span><span class="c">5 بنود</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-05-26">2026-05-26</time></div>
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://nvd.nist.gov/vuln/detail/CVE-2026-48902">CVE-2026-48902</a><span class="proj">Joomla CMS</span></p>
-          <h3><span><span class="ar" lang="ar">روابط استعادة كلمة السر واسم المستخدم كانت بتتعمل على HTTP عادي</span><span class="en" lang="en">Password and username reset links were created over plain HTTP</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد في السجل: <bdi>@ZeroXJacks</bdi> كمكتشف.</span><span class="en" lang="en">The record credits <bdi>@ZeroXJacks</bdi> as the finder.</span></span></p>
+          <h3>روابط استعادة كلمة السر واسم المستخدم كانت بتتعمل على HTTP عادي</h3>
+          <p class="d">الاعتماد في السجل: <bdi>@ZeroXJacks</bdi> كمكتشف.</p>
           <p class="src"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48902">nvd.nist.gov · CVE-2026-48902</a><span class="u">https://nvd.nist.gov/vuln/detail/CVE-2026-48902</span></p>
         </div>
       </li>
@@ -769,8 +762,8 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://nvd.nist.gov/vuln/detail/CVE-2026-48901">CVE-2026-48901</a><span class="proj">Joomla CMS</span></p>
-          <h3><span><span class="ar" lang="ar">مفتاح الكاش في <span class="mono">InputFilter::getInstance()</span> كان ناقص بارامتر مؤثر أمنياً</span><span class="en" lang="en">The <span class="mono">InputFilter::getInstance()</span> cache key left out a security-relevant parameter</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد في السجل: <bdi>@ZeroXJacks</bdi> كمكتشف.</span><span class="en" lang="en">The record credits <bdi>@ZeroXJacks</bdi> as the finder.</span></span></p>
+          <h3>مفتاح الكاش في <span class="mono">InputFilter::getInstance()</span> كان ناقص بارامتر مؤثر أمنياً</h3>
+          <p class="d">الاعتماد في السجل: <bdi>@ZeroXJacks</bdi> كمكتشف.</p>
           <p class="src"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48901">nvd.nist.gov · CVE-2026-48901</a><span class="u">https://nvd.nist.gov/vuln/detail/CVE-2026-48901</span></p>
         </div>
       </li>
@@ -779,8 +772,8 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-3pgc-xqg9-cfr6">CVE-2026-27891</a><span class="proj">FacturaScripts</span></p>
-          <h3><span><span class="ar" lang="ar">Zip Slip في رفع الإضافات، بيوصل لتنفيذ كود</span><span class="en" lang="en">Zip Slip in the plugin upload, leading to code execution</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>Zip Slip في رفع الإضافات، بيوصل لتنفيذ كود</h3>
+          <p class="d">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-3pgc-xqg9-cfr6">github.com/NeoRazorX/facturascripts</a><span class="u">https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-3pgc-xqg9-cfr6</span></p>
         </div>
       </li>
@@ -789,8 +782,8 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-33p6-5jxp-p3x4">CVE-2026-45369</a><span class="proj">python-utcp</span></p>
-          <h3><span><span class="ar" lang="ar">حقن أوامر في استبدال بارامترات بروتوكول الـCLI</span><span class="en" lang="en">Command injection in the CLI protocol argument substitution</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد: <bdi>Reported by <bdi>@ZeroXJacks</bdi></bdi>.</span><span class="en" lang="en">Credit line: <bdi>Reported by <bdi>@ZeroXJacks</bdi></bdi>.</span></span></p>
+          <h3>حقن أوامر في استبدال بارامترات بروتوكول الـCLI</h3>
+          <p class="d">الاعتماد: <bdi>Reported by <bdi>@ZeroXJacks</bdi></bdi>.</p>
           <p class="src"><a href="https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-33p6-5jxp-p3x4">github.com/universal-tool-calling-protocol/python-utcp</a><span class="u">https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-33p6-5jxp-p3x4</span></p>
         </div>
       </li>
@@ -799,23 +792,23 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-5v57-8rxj-3p2r">CVE-2026-45370</a><span class="proj">python-utcp</span></p>
-          <h3><span><span class="ar" lang="ar">بيئة العملية كلها كانت بتتبعت لكل عملية CLI فرعية</span><span class="en" lang="en">The whole process environment was passed to every CLI subprocess</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد: <bdi>Reported by <bdi>@ZeroXJacks</bdi></bdi>.</span><span class="en" lang="en">Credit line: <bdi>Reported by <bdi>@ZeroXJacks</bdi></bdi>.</span></span></p>
+          <h3>بيئة العملية كلها كانت بتتبعت لكل عملية CLI فرعية</h3>
+          <p class="d">الاعتماد: <bdi>Reported by <bdi>@ZeroXJacks</bdi></bdi>.</p>
           <p class="src"><a href="https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-5v57-8rxj-3p2r">github.com/universal-tool-calling-protocol/python-utcp</a><span class="u">https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-5v57-8rxj-3p2r</span></p>
         </div>
       </li>
       </ol>
     </section>
     <section class="month">
-      <h2 class="mhead"><span class="m"><span><span class="ar" lang="ar">أبريل 2026</span><span class="en" lang="en">April 2026</span></span></span><span class="c"><span><span class="ar" lang="ar">بندان</span><span class="en" lang="en">2 entries</span></span></span></h2>
+      <h2 class="mhead"><span class="m">أبريل 2026</span><span class="c">بندان</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-04-01">2026-04-01</time></div>
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/onnx/onnx/security/advisories/GHSA-538c-55jv-c5g9">CVE-2026-34445</a><span class="proj">ONNX</span></p>
-          <h3><span><span class="ar" lang="ar">خصائص الكائنات كانت بتتكتب فوقها من ميتاداتا موديل غير موثوقة</span><span class="en" lang="en">Object properties overwritten from untrusted model metadata</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>خصائص الكائنات كانت بتتكتب فوقها من ميتاداتا موديل غير موثوقة</h3>
+          <p class="d">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/onnx/onnx/security/advisories/GHSA-538c-55jv-c5g9">github.com/onnx/onnx</a><span class="u">https://github.com/onnx/onnx/security/advisories/GHSA-538c-55jv-c5g9</span></p>
         </div>
       </li>
@@ -824,23 +817,23 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/onnx/onnx/security/advisories/GHSA-cmw6-hcpp-c6jp">CVE-2026-34446</a><span class="proj">ONNX</span></p>
-          <h3><span><span class="ar" lang="ar">قراءة ملفات عشوائية بتجاوز الهارد لينك في معالجة <span class="mono">ExternalData</span></span><span class="en" lang="en">Arbitrary file read through a hardlink bypass in <span class="mono">ExternalData</span> handling</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>قراءة ملفات عشوائية بتجاوز الهارد لينك في معالجة <span class="mono">ExternalData</span></h3>
+          <p class="d">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/onnx/onnx/security/advisories/GHSA-cmw6-hcpp-c6jp">github.com/onnx/onnx</a><span class="u">https://github.com/onnx/onnx/security/advisories/GHSA-cmw6-hcpp-c6jp</span></p>
         </div>
       </li>
       </ol>
     </section>
     <section class="month">
-      <h2 class="mhead"><span class="m"><span><span class="ar" lang="ar">مارس 2026</span><span class="en" lang="en">March 2026</span></span></span><span class="c"><span><span class="ar" lang="ar">بندان</span><span class="en" lang="en">2 entries</span></span></span></h2>
+      <h2 class="mhead"><span class="m">مارس 2026</span><span class="c">بندان</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-03-23">2026-03-23</time></div>
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/WWBN/AVideo/security/advisories/GHSA-8p2x-5cpm-qrqw">CVE-2026-33690</a><span class="proj">AVideo</span></p>
-          <h3><span><span class="ar" lang="ar">تزوير IP من هيدرات HTTP غير موثوقة في <span class="mono">getRealIpAddr()</span></span><span class="en" lang="en">IP spoofing through untrusted HTTP headers in <span class="mono">getRealIpAddr()</span></span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>تزوير IP من هيدرات HTTP غير موثوقة في <span class="mono">getRealIpAddr()</span></h3>
+          <p class="d">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/WWBN/AVideo/security/advisories/GHSA-8p2x-5cpm-qrqw">github.com/WWBN/AVideo</a><span class="u">https://github.com/WWBN/AVideo/security/advisories/GHSA-8p2x-5cpm-qrqw</span></p>
         </div>
       </li>
@@ -849,23 +842,23 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/onnx/onnx/security/advisories/GHSA-hqmj-h5c6-369m">CVE-2026-28500</a><span class="proj">ONNX</span></p>
-          <h3><span><span class="ar" lang="ar"><span class="mono">silent=True</span> في <span class="mono">onnx.hub.load()</span> كان بيطفي تحذيرات الأمان</span><span class="en" lang="en"><span class="mono">silent=True</span> in <span class="mono">onnx.hub.load()</span> turned off the security warnings</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3><span class="mono">silent=True</span> في <span class="mono">onnx.hub.load()</span> كان بيطفي تحذيرات الأمان</h3>
+          <p class="d">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/onnx/onnx/security/advisories/GHSA-hqmj-h5c6-369m">github.com/onnx/onnx</a><span class="u">https://github.com/onnx/onnx/security/advisories/GHSA-hqmj-h5c6-369m</span></p>
         </div>
       </li>
       </ol>
     </section>
     <section class="month">
-      <h2 class="mhead"><span class="m"><span><span class="ar" lang="ar">فبراير 2026</span><span class="en" lang="en">February 2026</span></span></span><span class="c"><span><span class="ar" lang="ar">3 بنود</span><span class="en" lang="en">3 entries</span></span></span></h2>
+      <h2 class="mhead"><span class="m">فبراير 2026</span><span class="c">3 بنود</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-02-19">2026-02-19</time></div>
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/parallax/jsPDF/security/advisories/GHSA-67pg-wm7f-q7fj">CVE-2026-25535</a><span class="proj">jsPDF</span></p>
-          <h3><span><span class="ar" lang="ar">تعطيل خدمة بأبعاد GIF خبيثة بتتبعت لـ<span class="mono">addImage()</span></span><span class="en" lang="en">Denial of service through malicious GIF dimensions passed to <span class="mono">addImage()</span></span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>تعطيل خدمة بأبعاد GIF خبيثة بتتبعت لـ<span class="mono">addImage()</span></h3>
+          <p class="d">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/parallax/jsPDF/security/advisories/GHSA-67pg-wm7f-q7fj">github.com/parallax/jsPDF</a><span class="u">https://github.com/parallax/jsPDF/security/advisories/GHSA-67pg-wm7f-q7fj</span></p>
         </div>
       </li>
@@ -874,8 +867,8 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/parallax/jsPDF/security/advisories/GHSA-9vjf-qc39-jprp">CVE-2026-25755</a><span class="proj">jsPDF</span></p>
-          <h3><span><span class="ar" lang="ar">حقن كائنات PDF من مدخل <span class="mono">addJS</span> غير المنقّى</span><span class="en" lang="en">PDF object injection through unsanitised <span class="mono">addJS</span> input</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>حقن كائنات PDF من مدخل <span class="mono">addJS</span> غير المنقّى</h3>
+          <p class="d">الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/parallax/jsPDF/security/advisories/GHSA-9vjf-qc39-jprp">github.com/parallax/jsPDF</a><span class="u">https://github.com/parallax/jsPDF/security/advisories/GHSA-9vjf-qc39-jprp</span></p>
         </div>
       </li>
@@ -884,8 +877,8 @@
         <div class="type">CVE</div>
         <div class="body">
           <p class="head"><a class="id mono" href="https://github.com/adonisjs/core/security/advisories/GHSA-xx9g-fh25-4q64">CVE-2026-25762</a><span class="proj">@adonisjs/bodyparser</span></p>
-          <h3><span><span class="ar" lang="ar">تجميع ذاكرة بلا حد في معالجة ملفات multipart</span><span class="en" lang="en">Unbounded memory buffering in multipart file handling</span></span></h3>
-          <p class="d"><span><span class="ar" lang="ar">تعطيل خدمة. الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</span><span class="en" lang="en">Denial of service. Credit line <bdi>ZeroXJacks, reporter</bdi>.</span></span></p>
+          <h3>تجميع ذاكرة بلا حد في معالجة ملفات multipart</h3>
+          <p class="d">تعطيل خدمة. الاعتماد: <bdi>ZeroXJacks, reporter</bdi>.</p>
           <p class="src"><a href="https://github.com/adonisjs/core/security/advisories/GHSA-xx9g-fh25-4q64">github.com/adonisjs/core</a><span class="u">https://github.com/adonisjs/core/security/advisories/GHSA-xx9g-fh25-4q64</span></p>
         </div>
       </li>
@@ -897,13 +890,13 @@
 <footer class="site-foot wrap">
   <div class="foot-grid">
     <div>
-      <h2><span class="ar">عن هذه الصفحة</span><span class="en">About this page</span></h2>
-      <p><span class="ar">كل بند هنا مربوط بسجله العام: النشرة، أو البلاغ، أو الإصدار، أو الصفحة اللي فيها الاعتماد. الوصف ملخّص، والحكم النهائي هو اللي بيقوله السجل الأصلي. الشغل اللي لسه مش منشور أو لسه مااتقبلش مش مكتوب هنا.</span><span class="en">Every entry links to its public record: the advisory, the release, or the page that carries the credit. The description is a summary; the record itself is what counts. Work that is not public, or not accepted yet, is not listed here.</span></p>
+      <h2>عن هذه الصفحة</h2>
+      <p>كل بند هنا مربوط بسجله العام: النشرة، أو البلاغ، أو الإصدار، أو الصفحة اللي فيها الاعتماد. الوصف ملخّص، والحكم النهائي هو اللي بيقوله السجل الأصلي. الشغل اللي لسه مش منشور أو لسه مااتقبلش مش مكتوب هنا.</p>
     </div>
     <div>
       <div class="dl">
-        <a href="iz-record-ar.pdf"><span class="ar">السجل كامل، PDF بالعربية</span><span class="en">The whole record, PDF in Arabic</span></a>
-        <a href="iz-record-en.pdf"><span class="ar">PDF بالإنجليزية</span><span class="en">PDF in English</span></a>
+        <a href="iz-record-ar.pdf">السجل كامل، PDF بالعربية</a>
+        <a href="iz-record-en.pdf">PDF بالإنجليزية</a>
       </div>
       <div class="foot-meta">
         <div><a href="https://github.com/ZeroXJacks">github.com/ZeroXJacks</a></div>
