@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A hard-link path traversal in Tml's _safe_extract() — Ibrahim Zein</title>
+<meta name="description" content="Example article: how a hard-link target resolved against two different bases let a crafted archive write outside the extraction directory in Tml.">
+<meta name="author" content="Ibrahim Zein">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://zeroxjacks.github.io/articles/tml-safe-extract-hardlink/">
+<link rel="alternate" hreflang="ar" href="https://zeroxjacks.github.io/articles/">
+<link rel="alternate" hreflang="en" href="https://zeroxjacks.github.io/en/articles/">
+<link rel="alternate" hreflang="x-default" href="https://zeroxjacks.github.io/articles/">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2EEE4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ibrahim Zein — record of work">
+<meta property="og:title" content="A hard-link path traversal in Tml's _safe_extract() — Ibrahim Zein">
+<meta property="og:description" content="Example article: how a hard-link target resolved against two different bases let a crafted archive write outside the extraction directory in Tml.">
+<meta property="og:url" content="https://zeroxjacks.github.io/articles/tml-safe-extract-hardlink/">
+<meta property="og:image" content="https://zeroxjacks.github.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A hard-link path traversal in Tml's _safe_extract() — Ibrahim Zein">
+<meta name="twitter:description" content="Example article: how a hard-link target resolved against two different bases let a crafted archive write outside the extraction directory in Tml.">
+<meta name="twitter:image" content="https://zeroxjacks.github.io/og.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:author" content="Ibrahim Zein">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600&display=swap">
+<link rel="stylesheet" href="../../styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "A hard-link path traversal in Tml's _safe_extract()",
+ "datePublished": "2026-12-11",
+ "inLanguage": "en",
+ "author": {"@type": "Person", "name": "Ibrahim Zein", "url": "https://zeroxjacks.github.io/"},
+ "mainEntityOfPage": "https://zeroxjacks.github.io/articles/tml-safe-extract-hardlink/"
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#art">Skip to the article</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="lockup" href="../../">Ibrahim Zein <span>/ record</span></a>
+    <div class="head-end">
+      <a class="nav-link" href="../../articles/">Articles</a>
+      <button class="print-btn" type="button">Print</button>
+      <nav class="lang" aria-label="Language"><a href="../../articles/" hreflang="ar" lang="ar">العربية</a><a href="../../en/articles/" hreflang="en" lang="en" aria-current="page">English</a></nav>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <div class="wrap art-wrap">
+    <p class="art-back"><a href="../../en/articles/">← Articles</a></p>
+    <article id="art">
+      <header class="art-head">
+        <p class="kicker">Article</p>
+        <h1>A hard-link path traversal in Tml's _safe_extract()</h1>
+        <p class="art-meta"><time datetime="2026-12-11">11 December 2026</time><span>GHSA-pp89-8c5j-2rqp</span><span>English</span></p>
+      </header>
+      <div class="notice"><strong>Layout example.</strong> This page exists so the section has a second entry to show its shape. It is written from the published advisory, not by him, and it should be replaced with his own write-up or deleted with its folder before anything goes live.</div>
+      <div class="prose">
+
+<p>Before Tml installs anything it unpacks the archive it was given, and before it unpacks anything, <code>_safe_extract()</code> in <code>tml/installer.py</code> walks the archive members and checks that each one lands inside the extraction directory. The check is the right shape for ordinary members and for symbolic links.</p>
+
+<p>Hard links are the exception. A hard-link entry does not carry a path to extract; it names a target, and that target gets resolved relative to a base the extractor chooses. If the validator resolves the target against one base and the extractor resolves it against another, the two are not looking at the same file. The member passes validation because the path it was checked against was inside the directory, and then the link is created pointing somewhere outside it.</p>
+
+<p>What that buys an attacker is a write outside the extraction directory, through a file that already exists there. The advisory rates it low, and the reason is the precondition: the normal install flow verifies a signature before extraction, and I did not find a way around that verification. So the exposure is an archive that already passed the signature check, or a caller that reaches the extraction step without one.</p>
+
+<p>Published as <a href="https://github.com/OpenDuck-Research/Tml/security/advisories/GHSA-pp89-8c5j-2rqp">GHSA-pp89-8c5j-2rqp</a> on 11 December 2026, low severity, fixed in v1.1.1. Credit line: ZeroXJacks, reporter.</p>
+
+<p>The general shape is the one worth keeping: a validator and an extractor have to agree on the base a path is resolved against, or the check is measuring a different file from the one that gets written.</p>
+
+      </div>
+      <footer class="art-foot">
+        <p>Source: the public advisory <a href="https://github.com/OpenDuck-Research/Tml/security/advisories/GHSA-pp89-8c5j-2rqp">GHSA-pp89-8c5j-2rqp</a>, published 11 December 2026. The entry sits on the <a href="../../">record of work</a>.</p>
+      </footer>
+    </article>
+  </div>
+</main>
+<footer class="site-foot wrap">
+  <div class="foot-grid">
+    <div>
+      <h2>About this page</h2>
+      <p>Articles are listed newest first, one page each. Nothing here is published elsewhere under a different claim.</p>
+    </div>
+    <div>
+      <div class="dl">
+        <a href="../../articles/">المقالات</a>
+        <a href="../../en/articles/">Articles (EN)</a>
+      </div>
+      <div class="foot-meta">
+        <div><a href="https://github.com/ZeroXJacks">github.com/ZeroXJacks</a></div>
+        <div>2026-12-14</div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../../script.js" defer></script>
+</body>
+</html>
