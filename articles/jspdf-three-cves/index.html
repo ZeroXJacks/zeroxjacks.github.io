@@ -11,8 +11,8 @@
 <link rel="alternate" hreflang="ar" href="https://zeroxjacks.github.io/articles/">
 <link rel="alternate" hreflang="en" href="https://zeroxjacks.github.io/en/articles/">
 <link rel="alternate" hreflang="x-default" href="https://zeroxjacks.github.io/articles/">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F2EEE4">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14120D">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ibrahim Zein — record of work">
 <meta property="og:title" content="Deep Dive into jsPDF Vulnerabilities — إبراهيم زين">
@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600&display=swap">
 <link rel="stylesheet" href="../../styles.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");var s="dark";try{var v=localStorage.getItem("iz-theme");if(v==="light"||v==="dark")s=v}catch(e){}r.setAttribute("data-theme",s);})()</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -59,6 +59,7 @@
     <a class="lockup" href="../../">Ibrahim Zein <span>/ record</span></a>
     <div class="head-end">
       <a class="nav-link" href="../../articles/">المقالات</a>
+      <button class="theme-btn" type="button" data-dark="داكن" data-light="فاتح" aria-label="الوضع الداكن"><span>فاتح</span></button>
       <button class="print-btn" type="button">طباعة</button>
       <nav class="lang" aria-label="اللغة"><a href="../../articles/" hreflang="ar" lang="ar" aria-current="page">العربية</a><a href="../../en/articles/" hreflang="en" lang="en">English</a></nav>
     </div>
@@ -78,14 +79,18 @@
 <p>الموضوع بدأ لما كنت بفحص موديول الصور، ولقيت إن المكتبة في ملف <code>gif_support.js</code> بتثق بزيادة في البيانات اللي جاية من ملفات الـ GIF. الثغرة دي (<code>CVE-2026-25535</code>) بتسمح لأي حد يبعت صورة بأبعاد وهمية ضخمة زي 65535×65535، وللأسف المكتبة بتحاول تحجز مكان في الذاكرة للرقم ده من غير ما تتأكد هو منطقي ولا لأ، وده بيعمل شلل كامل (DoS) للمتصفح أو للسيرفر لو شغال بـ Node.js نتيجة الـ OOM.</p>
 
 <figure>
-  <a href="img/cve-2026-25535-gif.png"><img src="img/cve-2026-25535-gif.png" width="1200" height="585"
+  <a href="img/cve-2026-25535-gif.png"><img class="fig-dark" src="img/cve-2026-25535-gif-dark.png" width="1200" height="585"
+       alt="تجربة CVE-2026-25535: ملف GIF بحجم 46 بايت وأبعاد 65535×65535 على jspdf 4.1.0 و4.2.0" loading="lazy" decoding="async">
+<img class="fig-light" src="img/cve-2026-25535-gif.png" width="1200" height="585"
        alt="تجربة CVE-2026-25535: ملف GIF بحجم 46 بايت وأبعاد 65535×65535 على jspdf 4.1.0 و4.2.0" loading="lazy" decoding="async"></a>
   <figcaption><code>CVE-2026-25535</code> — ملف GIF حجمه 46 بايت وأبعاده 65535×65535، اتنفذ بنفس النداء <code>addImage(data, 'GIF', 0, 0, 100, 100)</code> على <code>jspdf@4.1.0</code> و<code>jspdf@4.2.0</code> بـ Node 22. 4.1.0 وصلت 1,494 ميجا في الذاكرة ووقفت بعد ثانيتين بـ <code>RangeError</code>؛ 4.2.0 رفضت الملف في 5 مللي ثانية. <a href="img/cve-2026-25535-gif.png">الصورة بالحجم الكامل ↗</a></figcaption>
 </figure>
 <p>بعدها اتنقلت لميثود <code>addJS</code> ولقيت ثغرة حقن كائنات (<code>CVE-2026-25755</code>) خطورتها عالية جداً (8.8). الفكرة ببساطة إن المكتبة مش بتعمل "Escaping" للقوس المقفل <code>)</code>، وده بيخلي المهاجم يقدر يهرب من سياق الجافا سكريبت ويحقن أوامر PDF خام. الخطير هنا إن الأوامر دي ممكن تتنفذ حتى لو اليوزر قفل الجافا سكريبت في برنامج الـ PDF بتاعه، وده بيفتح باب للتلاعب بالملف أو عمل هجمات Phishing متطورة.</p>
 
 <figure>
-  <a href="img/cve-2026-25755-addjs.png"><img src="img/cve-2026-25755-addjs.png" width="1200" height="570"
+  <a href="img/cve-2026-25755-addjs.png"><img class="fig-dark" src="img/cve-2026-25755-addjs-dark.png" width="1200" height="570"
+       alt="تجربة CVE-2026-25755: نفس الحمولة على jspdf 4.1.0 و4.2.0، وفي 4.1.0 ظهر /AA جوه الملف" loading="lazy" decoding="async">
+<img class="fig-light" src="img/cve-2026-25755-addjs.png" width="1200" height="570"
        alt="تجربة CVE-2026-25755: نفس الحمولة على jspdf 4.1.0 و4.2.0، وفي 4.1.0 ظهر /AA جوه الملف" loading="lazy" decoding="async"></a>
   <figcaption><code>CVE-2026-25755</code> — نفس الحمولة المنشورة في الإشعار، اتنفذت على <code>jspdf@4.1.0</code> و<code>jspdf@4.2.0</code> بنفس السكربت. 4.1.0 كتبت الحمولة في الملف زي ما هي، فبقى فيه <code>/AA</code> جوه object 20 مش المكتبة اللي كتبته؛ 4.2.0 عملت escaping للأقواس، فالحمولة فضلت نص جوه الـ string. <a href="img/cve-2026-25755-addjs.png">الصورة بالحجم الكامل ↗</a></figcaption>
 </figure>

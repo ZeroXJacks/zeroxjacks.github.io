@@ -5,14 +5,15 @@
    No cards, no shadows, no colour beyond the signal tones. */
 
 :root{
-  --bg-0:#F2EEE4;
-  --bg-1:#FBF9F4;
-  --line:#DCD5C6;
-  --line-2:#C7BFAE;
-  --ink:#16130D;
-  --ink-2:#4C463A;
-  --ink-3:#6A6252;
-  --spot:#1E5E52;
+  --bg-0:#17130F;
+  --bg-1:#201B15;
+  --line:#332C24;
+  --line-2:#463D31;
+  --ink:#F0E8D7;
+  --ink-2:#CBBFA9;
+  --ink-3:#9E9279;
+  --spot:#6FA8FF;
+  --head-bg:#262320F5;
   --font-ui:"Noto Sans Arabic","Segoe UI",system-ui,sans-serif;
   --font-display:"Noto Naskh Arabic","Noto Sans Arabic",serif;
   --font-mono:"DejaVu Sans Mono","Noto Sans Arabic",ui-monospace,monospace;
@@ -21,6 +22,41 @@
   --head-h:58px;
   --rail:190px;
 }
+
+/* ---------- theme ----------
+   Dark is the ground for every visitor. The head script writes data-theme
+   before first paint: dark unless the visitor pressed the button and we
+   remembered it. The system's own light preference is not consulted. Light
+   keeps the palette this site was drawn in. */
+html[data-theme="light"]{
+  --bg-0:#F2EEE4;
+  --bg-1:#FBF9F4;
+  --line:#DCD5C6;
+  --line-2:#C7BFAE;
+  --ink:#16130D;
+  --ink-2:#4C463A;
+  --ink-3:#6A6252;
+  --spot:#1F5FBF;
+  --head-bg:rgba(23,19,15,.96);
+}
+.theme-btn{background:transparent;border:1px solid var(--line-2);border-radius:var(--r);
+  height:26px;padding-inline:8px;font-family:var(--font-ui);font-size:11px;font-weight:500;
+  color:var(--ink-3);cursor:pointer;line-height:1;display:inline-flex;align-items:center;gap:6px}
+.theme-btn:before{content:"\25D0";font-size:12px;line-height:1;opacity:.85}
+.theme-btn:hover{color:var(--ink);border-color:var(--ink-3)}
+@media (max-width:600px){.theme-btn{padding-inline:0;width:26px;justify-content:center}
+  .theme-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+
+/* figures: the two measured ones carry a dark-ground twin, his published
+   diagrams sit on a dimmed paper plate rather than a white rectangle */
+.prose figure img.fig-light{display:none}
+html[data-theme="light"] .prose figure img.fig-light{display:block}
+html[data-theme="light"] .prose figure img.fig-dark{display:none}
+.prose figure.plate{padding:16px;background:#FBF9F4;border:1px solid var(--line)}
+html[data-theme="dark"] .prose figure.plate{background:#E7E2D5;border-color:#3A3227}
+/* the caption sits on the paper plate, so it takes plate ink, not page ink */
+.prose figure.plate figcaption{color:#4A4438;margin-block-start:10px}
+.prose figure.plate img{border:0;background:transparent}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -38,8 +74,47 @@ img{max-width:100%;display:block}
 html[lang="en"]{--font-display:"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif}
 .mono{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate}
 
+/* ---------- blue accent ----------
+   The ground stays warm ink. Blue is carried by the things that should
+   catch the eye: section labels, the stat numerals, the CVE and ADVISORY
+   tags, prose links, hover and focus, and the theme toggle. No brass
+   survives anywhere in the build. */
+.row .type{color:var(--spot)}
+.stat b{color:var(--spot)}
+.prose a{color:var(--spot);text-decoration-color:var(--spot)}
+.prose a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+:focus-visible{outline-color:var(--spot)}
+.theme-btn{color:var(--spot);border-color:var(--spot)}
+.theme-btn:hover{color:var(--ink);border-color:var(--ink)}
+.id:hover,.index a:hover{color:var(--spot)}
+.notice{border-color:var(--spot)}
+
+/* ---------- skew ----------
+   One angle, -7deg, used as a structural device and never on running text:
+   section markers, the blue rule under a section head, the CVE and ADVISORY
+   chips, the stat numerals, and the theme toggle. Anything carrying Arabic
+   prose stays upright; where a skewed box holds a label, the label is
+   counter-skewed so it reads straight. */
+.sec-head .m{position:relative}
+.sec-head .m::before{content:"";display:inline-block;width:13px;height:2px;background:var(--spot);
+  transform:skewX(-7deg);margin-inline-end:10px;vertical-align:middle}
+.sec-head::after{content:"";position:absolute;inset-inline-start:0;bottom:-1px;width:44px;height:2px;
+  background:var(--spot);transform:skewX(-7deg)}
+.row .type{position:relative;padding-inline:8px;z-index:0;align-self:start}
+.row .type::before{content:"";position:absolute;inset-inline:-8px;top:-1px;bottom:-1px;
+  border:1px solid var(--spot);transform:skewX(-7deg);border-radius:2px;z-index:-1}
+.stat b{transform:skewX(-7deg);transform-origin:inline-start}
+.stat::before{content:"";position:absolute;inset-inline-start:0;top:0;width:18px;height:2px;
+  background:var(--spot);transform:skewX(-7deg)}
+.stat{position:relative}
+.kicker:before{background:var(--spot);transform:skewX(-7deg)}
+.theme-btn{transform:skewX(-7deg)}
+.theme-btn span{transform:skewX(7deg);display:inline-block}
+@media print{.sec-head::after,.stat::before,.row .type::before,.prose figcaption::before{display:none}
+  .stat b,.theme-btn,.sec-head .m::before{transform:none}}
+
 /* ---------- header ---------- */
-.site-head{position:sticky;top:0;z-index:30;background:rgba(242,238,228,.96);
+.site-head{position:sticky;top:0;z-index:30;background:var(--head-bg);
   border-bottom:1px solid var(--line-2);backdrop-filter:blur(6px) saturate(1.1)}
 .head-in{height:var(--head-h);display:flex;align-items:center;gap:20px}
 .lockup{font-family:var(--font-mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;
@@ -60,7 +135,7 @@ html[lang="en"]{--font-display:"Noto Sans Arabic","Helvetica Neue",Arial,sans-se
 /* ---------- masthead ---------- */
 .masthead{padding:58px 0 0}
 .kicker{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10.5px;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);text-align:start}
+  letter-spacing:.2em;text-transform:uppercase;color:var(--spot);text-align:start}
 .kicker:before{content:"";width:26px;height:1px;background:var(--line-2);flex:0 0 26px}
 html[lang="ar"] .kicker{font-family:var(--font-ui);font-size:11.5px;font-weight:600;letter-spacing:0}
 
@@ -255,19 +330,20 @@ html[lang="ar"] .dl a,html[lang="ar"] .c-row a{background-position:100% 100%}
   border:1px solid currentColor;border-radius:var(--r);padding:1px 6px;vertical-align:3px}
 .art-wrap{max-width:820px}
 .art-back{padding-block-start:22px;font-size:12.5px}
-.art-back a{color:var(--ink-2);border-bottom:1px solid var(--line-2)}
+.art-back a{color:var(--spot);border-bottom:1px solid var(--spot)}
+.art-back a:hover{border-bottom-color:var(--spot);color:var(--spot)}
 .art-head{padding-block:30px 24px;border-bottom:1px solid var(--line-2)}
 .art-head h1{font-family:var(--font-display);font-size:clamp(27px,4.2vw,40px);line-height:1.22;
   letter-spacing:-.01em;margin-block:10px 14px;max-width:24ch}
 html[lang="en"] .art-head h1{font-family:var(--font-ui);font-weight:600;letter-spacing:-.015em;max-width:26ch}
-.art-meta{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.03em;
+.art-meta{font-family:var(--font-mono);font-size:11.5px;color:var(--spot);letter-spacing:.03em;
   display:flex;flex-wrap:wrap;gap:6px 14px}
 .art-meta span+span::before{content:"·";margin-inline-end:14px;color:var(--line-2)}
 .prose{padding-block:30px 8px;max-width:70ch;font-size:16.5px;line-height:1.78}
 .prose p{margin-block-end:19px}
 .prose h2{font-size:20px;font-weight:700;margin-block:36px 12px;letter-spacing:-.005em}
 html[lang="en"] .prose h2{font-weight:600}
-.prose code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-1);border:1px solid var(--line);
+.prose code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-1);border:1px solid var(--line);color:var(--spot);
   border-radius:2px;padding:1px 5px;unicode-bidi:isolate;direction:ltr;display:inline-block}
 html[lang="ar"] .prose code{display:inline;padding:0 4px;white-space:nowrap}
 .mono.nw{white-space:nowrap}
@@ -278,12 +354,19 @@ html[lang="ar"] .prose code{display:inline;padding:0 4px;white-space:nowrap}
 .prose a:hover{text-decoration-color:var(--ink)}
 .prose figure{margin:26px 0 30px}
 .prose figure img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);background:var(--bg-1)}
-.prose figcaption{font-size:12.5px;color:var(--ink-3);margin-block-start:9px;line-height:1.6}
+.prose figcaption{font-size:12.5px;color:var(--ink-2);margin-block-start:9px;line-height:1.6}
+.prose figcaption code{color:var(--spot);background:transparent;border:0;padding:0;font-size:.92em}
+.prose figcaption::before{content:"";display:inline-block;width:13px;height:2px;background:var(--spot);
+  transform:skewX(-7deg);margin-inline-end:8px;vertical-align:middle}
+/* on the paper plate the ground flips light, so the blue has to drop in value */
+html[data-theme="dark"] .prose figure.plate figcaption code{color:#1F5FBF}
+html[data-theme="dark"] .prose figure.plate figcaption::before{background:#1F5FBF}
 .art-foot{border-top:1px solid var(--line);margin-block-start:22px;padding-block:18px 0;
   font-size:12.5px;line-height:1.75;color:var(--ink-3);max-width:70ch}
 .notice{border:1px solid var(--spot);border-inline-start-width:3px;background:var(--bg-1);
   padding:12px 14px;margin-block-start:26px;font-size:13px;line-height:1.7;color:var(--ink-2)}
 .notice strong{color:var(--ink)}
+.art-foot a{color:var(--spot);text-decoration-color:var(--spot)}
 @media screen and (max-width:820px){
   .head-in{gap:12px}
   .lockup{white-space:nowrap}
@@ -301,7 +384,9 @@ html[lang="ar"] .prose code{display:inline;padding:0 4px;white-space:nowrap}
 /* ---------- print ---------- */
 @page{size:A4;margin:15mm 14mm 16mm}
 @media print{
-  :root{--bg-0:#fff;--bg-1:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--line:#ccc;--line-2:#bbb;--head-h:0px}
+  :root,html[data-theme]{--bg-0:#fff;--bg-1:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--line:#ccc;--line-2:#bbb;--head-h:0px;--head-bg:#fff;--spot:#1a4fa0}
+  .prose figure img.fig-dark{display:none!important}
+  .prose figure img.fig-light{display:block!important}
   body{background:#fff;color:#000;font-size:9.4pt;line-height:1.6}
   .site-head,.print-btn,.lang,.dl,.index,.art-back,.notice{display:none!important}
   .prose{max-width:none;font-size:9.6pt;line-height:1.6}
