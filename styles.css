@@ -269,10 +269,15 @@ html[lang="en"] .art-head h1{font-family:var(--font-ui);font-weight:600;letter-s
 html[lang="en"] .prose h2{font-weight:600}
 .prose code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-1);border:1px solid var(--line);
   border-radius:2px;padding:1px 5px;unicode-bidi:isolate;direction:ltr;display:inline-block}
+html[lang="ar"] .prose code{display:inline;padding:0 4px;white-space:nowrap}
+.mono.nw{white-space:nowrap}
+.prose ul{margin-block:0 19px;padding-inline-start:22px;font-size:15.5px;line-height:1.8}
+.prose li{margin-block-end:9px}
+.prose li::marker{color:var(--ink-3)}
 .prose a{text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line-2)}
 .prose a:hover{text-decoration-color:var(--ink)}
 .prose figure{margin:26px 0 30px}
-.prose figure img{border:1px solid var(--line);background:var(--bg-1)}
+.prose figure img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);background:var(--bg-1)}
 .prose figcaption{font-size:12.5px;color:var(--ink-3);margin-block-start:9px;line-height:1.6}
 .art-foot{border-top:1px solid var(--line);margin-block-start:22px;padding-block:18px 0;
   font-size:12.5px;line-height:1.75;color:var(--ink-3);max-width:70ch}

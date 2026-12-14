@@ -32,6 +32,8 @@
 <meta property="article:published_time" content="2026-12-08">
 <meta property="article:author" content="Ibrahim Zein">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600&display=swap">
@@ -90,7 +92,11 @@
 
 <p>Two details made it worse than a missing decorator. The first is that it worked on captures that were already private: the handler never looked at the current visibility, so it minted a fresh seed at exactly the point where the capture was meant to be closed. The second is that the owner's seed kept working, so nothing looked broken from the inside. This was not an outage anyone would notice. It was a read.</p>
 
-<p><figure><img src="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fu0igbhku7xdkp8mwomv9.png" alt="Figure 1: request path" loading="lazy"><figcaption>Figure 1: request path</figcaption></figure></p>
+<figure>
+  <img src="img/fig-1.png" width="1200" height="855"
+       alt="Figure 1: an unauthenticated POST returns a seed that reads the capture" loading="lazy" decoding="async">
+  <figcaption>Figure 1: request path</figcaption>
+</figure>
 
 <p>The precondition is knowing the UUID, and I want to be exact about that, because it decides how bad this is. UUIDs are not enumerable through the API. But a UUID is not a secret either. It turns up in links pasted into tickets and chat, in the history of anyone who viewed the capture while it was still public, in proxy and server logs, and in browser history on an analyst's own machine. During a live phishing investigation the UUID gets passed around between analysts on purpose.</p>
 
@@ -102,7 +108,11 @@
 
 <p>Figure 2 puts the checks side by side. <code>CapturePublic</code> and <code>CaptureRemove</code> in the same module require authentication. <code>CapturePrivate</code> did not, and it did not check ownership or current state either.</p>
 
-<p><figure><img src="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F36ps6mbqjq0jpxvptalf.png" alt="Figure 2: checks compared" loading="lazy"><figcaption>Figure 2: checks compared</figcaption></figure></p>
+<figure>
+  <img src="img/fig-2.png" width="1200" height="735"
+       alt="Figure 2: the three checks a private-capture route needs, and what this one did" loading="lazy" decoding="async">
+  <figcaption>Figure 2: checks compared</figcaption>
+</figure>
 
 <h2>How I found it</h2>
 
@@ -118,7 +128,11 @@
 
 <p>The record is explicit about what the patch did not do: no authentication decorator was added to the route, and no ownership check. What closes the reported case is the privacy-state check plus the session-aware lookup, because a stranger holding only a UUID now fails in the lookup instead of being handed a token.</p>
 
-<p><figure><img src="https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmvftt6exc4pg669khv84.png" alt="Figure 3: before and after" loading="lazy"><figcaption>Figure 3: before and after</figcaption></figure></p>
+<figure>
+  <img src="img/fig-3.png" width="1200" height="750"
+       alt="Figure 3: the request path before and after commit 635defddac44e" loading="lazy" decoding="async">
+  <figcaption>Figure 3: before and after</figcaption>
+</figure>
 
 <h2>If you run Lookyloo</h2>
 
