@@ -528,20 +528,29 @@
  ]
 }
 </script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600&display=swap">
 </head>
 <body>
 
-<a class="sr" href="#ledger">Skip to the record</a>
+<a class="sr" href="#research">Skip to the security research</a>
 
 <header class="site-head">
   <div class="wrap head-in">
     <a class="lockup" href="#top">Ibrahim Zein <span>/ record</span></a>
     <div class="head-end">
+      <a class="nav-link" href="../articles/">Articles</a>
       <button class="print-btn" type="button">Print</button>
       <nav class="lang" aria-label="Language"><a href="../" hreflang="ar" lang="ar">العربية</a><a href="./" hreflang="en" lang="en" aria-current="page">English</a></nav>
     </div>
   </div>
 </header>
+
+
 
 <main id="top">
   <section class="masthead wrap">
@@ -560,13 +569,25 @@
       <a href="https://github.com/ZeroXJacks">github.com/ZeroXJacks</a>
       <a href="https://oeis.org/A053773">oeis.org/A053773</a>
       <a href="mailto:zeroxjacks@gmail.com">zeroxjacks@gmail.com</a>
-      <span>last updated <span class="mono">2026-12-13</span></span>
+      <span>last updated <span class="mono">2026-12-14</span></span>
     </div>
   </section>
 
-  <div class="ledger-wrap wrap" id="ledger">
-    <section class="month">
-      <h2 class="mhead"><span class="m">December 2026</span><span class="c">5 entries</span></h2>
+  
+
+  <div class="layout wrap">
+    <nav class="index" aria-label="On this page">
+      <div class="index-in">
+        <p class="index-t">On this page</p>
+        <a href="#research"><span class="t">Security research</span><span class="n">21</span></a>
+        <a href="#projects"><span class="t">Projects</span><span class="n">3</span></a>
+        <a href="#math"><span class="t">Mathematics</span><span class="n">3</span></a>
+        <a href="#contact"><span class="t">Contact</span></a>
+      </div>
+    </nav>
+    <div class="content">
+    <section class="sec" id="research">
+      <h2 class="sec-head"><span class="m">Security research</span><span class="c">21 entries</span></h2>
       <ol class="rows">
       <li class="row rise">
         <div class="date"><time datetime="2026-12-11">2026-12-11</time></div>
@@ -575,19 +596,10 @@
           <p class="head"><a class="id mono" href="https://github.com/OpenDuck-Research/Tml/security/advisories/GHSA-pp89-8c5j-2rqp">GHSA-pp89-8c5j-2rqp</a><span class="proj">Tml</span></p>
           <h3>Hard-link path traversal in <span class="mono">_safe_extract()</span></h3>
           <p class="d">Published without a CVE number. The credit line reads <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/OpenDuck-Research/Tml/security/advisories/GHSA-pp89-8c5j-2rqp">github.com/OpenDuck-Research/Tml</a><span class="u">https://github.com/OpenDuck-Research/Tml/security/advisories/GHSA-pp89-8c5j-2rqp</span></p>
+          <p class="src print-only"><span class="u">https://github.com/OpenDuck-Research/Tml/security/advisories/GHSA-pp89-8c5j-2rqp</span></p>
         </div>
       </li>
-      <li class="row rise">
-        <div class="date"><time datetime="2026-12-09">2026-12-09</time></div>
-        <div class="type">Code</div>
-        <div class="body">
-          <p class="head"><a class="id mono" href="https://traceon-two.vercel.app">traceon-two.vercel.app</a><span class="proj">Traceon</span></p>
-          <h3>Every link is measured before it is opened, with consent split by category</h3>
-          <p class="d">A web app for link intelligence: the snapshot states its own limits, consent is split by category, and roles are set by an administrator.</p>
-          <p class="src"><a href="https://traceon-two.vercel.app">traceon-two.vercel.app</a><span class="u">https://traceon-two.vercel.app</span></p>
-        </div>
-      </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-12-07">2026-12-07</time></div>
         <div class="type">CVE</div>
@@ -595,69 +607,10 @@
           <p class="head"><a class="id mono" href="https://vulnerability.circl.lu/disclosure/161b9ff5-62fa-46f8-9658-02bfe7a5b58d">CVE-2026-146430</a><span class="proj">Lookyloo · CIRCL</span></p>
           <h3>The <span class="mono">CapturePrivate</span> endpoint re-issued access seeds for captures that were already private</h3>
           <p class="d">Without checking who was asking. Published by CIRCL with the credit line @zeroxjacks.</p>
-          <p class="src"><a href="https://vulnerability.circl.lu/disclosure/161b9ff5-62fa-46f8-9658-02bfe7a5b58d">vulnerability.circl.lu</a><span class="u">https://vulnerability.circl.lu/disclosure/161b9ff5-62fa-46f8-9658-02bfe7a5b58d</span></p>
+          <p class="src print-only"><span class="u">https://vulnerability.circl.lu/disclosure/161b9ff5-62fa-46f8-9658-02bfe7a5b58d</span></p>
         </div>
       </li>
-      <li class="row rise">
-        <div class="date"><time datetime="2026-12-02">2026-12-02</time></div>
-        <div class="type">Math</div>
-        <div class="body">
-          <p class="head"><a class="id mono" href="https://research.ibm.com/blog/ponder-this-december-2026">Big Fish</a><span class="proj">IBM Research · Ponder This</span></p>
-          <h3>Ponder This, December 2026: Big Fish</h3>
-          <p class="d">Listed among the solvers for the December 2026 challenge, dated 2 December 2026. His line carries no bonus asterisk.</p>
-          <p class="src"><a href="https://research.ibm.com/blog/ponder-this-december-2026">research.ibm.com · ponder-this-december-2026</a><span class="u">https://research.ibm.com/blog/ponder-this-december-2026</span></p>
-        </div>
-      </li>
-      <li class="row rise">
-        <div class="date"><time datetime="2026-12-02">2026-12-02</time></div>
-        <div class="type">Code</div>
-        <div class="body">
-          <p class="head"><a class="id mono" href="https://github.com/ZeroXJacks/jx-forensics">0.9.3</a><span class="proj">JX Forensics</span></p>
-          <h3>NTFS deleted-file recovery that shows what a file was, and whether its data survived, before anything is extracted</h3>
-          <p class="d">Reads the MFT and rebuilds the original path from the USN journal, so it can say where a file lived even after the folder itself was deleted. Free edition, Apache-2.0, Windows and Linux.</p>
-          <p class="src"><a href="https://github.com/ZeroXJacks/jx-forensics">github.com/ZeroXJacks/jx-forensics</a><span class="u">https://github.com/ZeroXJacks/jx-forensics</span><a href="https://jx-forensics.pages.dev/">jx-forensics.pages.dev</a><span class="u">https://jx-forensics.pages.dev/</span></p>
-        </div>
-      </li>
-      </ol>
-    </section>
-    <section class="month">
-      <h2 class="mhead"><span class="m">November 2026</span><span class="c">3 entries</span></h2>
-      <ol class="rows">
-      <li class="row rise">
-        <div class="date"><time datetime="2026-11-30">2026-11-30</time></div>
-        <div class="type">Code</div>
-        <div class="body">
-          <p class="head"><a class="id mono" href="https://github.com/een-oss/Ara">een-oss/Ara</a><span class="proj">ARA</span></p>
-          <h3>An Arabic-first assistant that runs the model on the phone, offline</h3>
-          <p class="d">A Rust core with a thin Kotlin/Compose layer above it. Source is public on GitHub, with tagged APK builds.</p>
-          <p class="src"><a href="https://github.com/een-oss/Ara">github.com/een-oss/Ara</a><span class="u">https://github.com/een-oss/Ara</span></p>
-        </div>
-      </li>
-      <li class="row rise">
-        <div class="date"><time datetime="2026-11-29">2026-11-29</time></div>
-        <div class="type">Math</div>
-        <div class="body">
-          <p class="head"><a class="id mono" href="https://research.ibm.com/blog/ponder-this-november-2026">The SumSum</a><span class="proj">IBM Research · Ponder This</span></p>
-          <h3>Ponder This, November 2026: The SumSum</h3>
-          <p class="d">Listed among the solvers for the November 2026 challenge, dated 29 November 2026, with the bonus asterisk on his line.</p>
-          <p class="src"><a href="https://research.ibm.com/blog/ponder-this-november-2026">research.ibm.com · ponder-this-november-2026</a><span class="u">https://research.ibm.com/blog/ponder-this-november-2026</span></p>
-        </div>
-      </li>
-      <li class="row rise">
-        <div class="date"><time datetime="2026-11-29">2026-11-29</time></div>
-        <div class="type">Math</div>
-        <div class="body">
-          <p class="head"><a class="id mono" href="https://oeis.org/A053773">A053773</a><span class="proj">OEIS</span></p>
-          <h3>a(12) to a(15) and a formula for the number of n×n binary matrices with X^8 = I</h3>
-          <p class="d">The entry is approved; EXTENSIONS credits the extension and FORMULA credits the formula to him.</p>
-          <p class="src"><a href="https://oeis.org/A053773">oeis.org/A053773</a><span class="u">https://oeis.org/A053773</span></p>
-        </div>
-      </li>
-      </ol>
-    </section>
-    <section class="month">
-      <h2 class="mhead"><span class="m">October 2026</span><span class="c">1 entry</span></h2>
-      <ol class="rows">
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-10-26">2026-10-26</time></div>
         <div class="type">CVE</div>
@@ -665,14 +618,10 @@
           <p class="head"><a class="id mono" href="https://github.com/mautic/mautic/security/advisories/GHSA-5mm3-3g7p-9868">CVE-2026-115196</a><span class="proj">Mautic</span></p>
           <h3>Open redirect in the public form submission endpoint</h3>
           <p class="d">Credited as a finder alongside two other reporters.</p>
-          <p class="src"><a href="https://github.com/mautic/mautic/security/advisories/GHSA-5mm3-3g7p-9868">github.com/mautic/mautic</a><span class="u">https://github.com/mautic/mautic/security/advisories/GHSA-5mm3-3g7p-9868</span></p>
+          <p class="src print-only"><span class="u">https://github.com/mautic/mautic/security/advisories/GHSA-5mm3-3g7p-9868</span></p>
         </div>
       </li>
-      </ol>
-    </section>
-    <section class="month">
-      <h2 class="mhead"><span class="m">September 2026</span><span class="c">2 entries</span></h2>
-      <ol class="rows">
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-09-29">2026-09-29</time></div>
         <div class="type">CVE</div>
@@ -680,9 +629,10 @@
           <p class="head"><a class="id mono" href="https://github.com/nodemailer/nodemailer/security/advisories/GHSA-g57g-f23g-4646">CVE-2026-100699</a><span class="proj">Nodemailer</span></p>
           <h3>A malformed envelope recipient produced by RFC 5322 comment parsing</h3>
           <p class="d">Published advisory, credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/nodemailer/nodemailer/security/advisories/GHSA-g57g-f23g-4646">github.com/nodemailer/nodemailer</a><span class="u">https://github.com/nodemailer/nodemailer/security/advisories/GHSA-g57g-f23g-4646</span></p>
+          <p class="src print-only"><span class="u">https://github.com/nodemailer/nodemailer/security/advisories/GHSA-g57g-f23g-4646</span></p>
         </div>
       </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-09">2026-09</time></div>
         <div class="type">Advisory</div>
@@ -690,24 +640,10 @@
           <p class="head"><a class="id mono" href="https://github.com/johannschopplich/nuxt-api-party/security/advisories/GHSA-mwv3-j49v-jfp2">GHSA-mwv3-j49v-jfp2</a><span class="proj">nuxt-api-party</span></p>
           <h3>SSRF and credential leak through a proxy path the fetch layer read as absolute</h3>
           <p class="d">Published without a CVE number; credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/johannschopplich/nuxt-api-party/security/advisories/GHSA-mwv3-j49v-jfp2">github.com/johannschopplich/nuxt-api-party</a><span class="u">https://github.com/johannschopplich/nuxt-api-party/security/advisories/GHSA-mwv3-j49v-jfp2</span></p>
+          <p class="src print-only"><span class="u">https://github.com/johannschopplich/nuxt-api-party/security/advisories/GHSA-mwv3-j49v-jfp2</span></p>
         </div>
       </li>
-      </ol>
-    </section>
-    <section class="month">
-      <h2 class="mhead"><span class="m">August 2026</span><span class="c">3 entries</span></h2>
-      <ol class="rows">
-      <li class="row rise">
-        <div class="date"><time datetime="2026-08">2026-08</time></div>
-        <div class="type">Advisory</div>
-        <div class="body">
-          <p class="head"><a class="id mono" href="https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-qq4p-5m6w-ww57">GHSA-qq4p-5m6w-ww57</a><span class="proj">nginx-ui</span></p>
-          <h3>The node secret leaked into nginx access logs through query-string authentication</h3>
-          <p class="d">Published without a CVE number; credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-qq4p-5m6w-ww57">github.com/0xJacky/nginx-ui</a><span class="u">https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-qq4p-5m6w-ww57</span></p>
-        </div>
-      </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-08-22">2026-08-22</time></div>
         <div class="type">CVE</div>
@@ -715,9 +651,10 @@
           <p class="head"><a class="id mono" href="https://github.com/nltk/nltk/security/advisories/GHSA-72r2-7mfr-5xr9">CVE-2026-65915</a><span class="proj">NLTK</span></p>
           <h3>The sandbox check in <span class="mono">FileSystemPathPointer.open()</span> compared a path to itself</h3>
           <p class="d">A dead check that refused nothing: arbitrary file read. Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/nltk/nltk/security/advisories/GHSA-72r2-7mfr-5xr9">github.com/nltk/nltk</a><span class="u">https://github.com/nltk/nltk/security/advisories/GHSA-72r2-7mfr-5xr9</span></p>
+          <p class="src print-only"><span class="u">https://github.com/nltk/nltk/security/advisories/GHSA-72r2-7mfr-5xr9</span></p>
         </div>
       </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-08-22">2026-08-22</time></div>
         <div class="type">CVE</div>
@@ -725,14 +662,21 @@
           <p class="head"><a class="id mono" href="https://github.com/nltk/nltk/security/advisories/GHSA-rf74-v2fm-23pw">CVE-2026-66393</a><span class="proj">NLTK</span></p>
           <h3>Unbounded recursion in <span class="mono">JSONTaggedDecoder.decode_obj()</span></h3>
           <p class="d">Denial of service. Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/nltk/nltk/security/advisories/GHSA-rf74-v2fm-23pw">github.com/nltk/nltk</a><span class="u">https://github.com/nltk/nltk/security/advisories/GHSA-rf74-v2fm-23pw</span></p>
+          <p class="src print-only"><span class="u">https://github.com/nltk/nltk/security/advisories/GHSA-rf74-v2fm-23pw</span></p>
         </div>
       </li>
-      </ol>
-    </section>
-    <section class="month">
-      <h2 class="mhead"><span class="m">July 2026</span><span class="c">1 entry</span></h2>
-      <ol class="rows">
+      
+      <li class="row rise">
+        <div class="date"><time datetime="2026-08">2026-08</time></div>
+        <div class="type">Advisory</div>
+        <div class="body">
+          <p class="head"><a class="id mono" href="https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-qq4p-5m6w-ww57">GHSA-qq4p-5m6w-ww57</a><span class="proj">nginx-ui</span></p>
+          <h3>The node secret leaked into nginx access logs through query-string authentication</h3>
+          <p class="d">Published without a CVE number; credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
+          <p class="src print-only"><span class="u">https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-qq4p-5m6w-ww57</span></p>
+        </div>
+      </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-07-10">2026-07-10</time></div>
         <div class="type">CVE</div>
@@ -740,14 +684,10 @@
           <p class="head"><a class="id mono" href="https://github.com/grokability/snipe-it/security/advisories/GHSA-w7qw-5wfv-gwx9">CVE-2026-55481</a><span class="proj">Snipe-IT</span></p>
           <h3>CSS injection through the <span class="mono">header_color</span> branding setting</h3>
           <p class="d">Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/grokability/snipe-it/security/advisories/GHSA-w7qw-5wfv-gwx9">github.com/grokability/snipe-it</a><span class="u">https://github.com/grokability/snipe-it/security/advisories/GHSA-w7qw-5wfv-gwx9</span></p>
+          <p class="src print-only"><span class="u">https://github.com/grokability/snipe-it/security/advisories/GHSA-w7qw-5wfv-gwx9</span></p>
         </div>
       </li>
-      </ol>
-    </section>
-    <section class="month">
-      <h2 class="mhead"><span class="m">May 2026</span><span class="c">5 entries</span></h2>
-      <ol class="rows">
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-05-26">2026-05-26</time></div>
         <div class="type">CVE</div>
@@ -755,9 +695,10 @@
           <p class="head"><a class="id mono" href="https://nvd.nist.gov/vuln/detail/CVE-2026-48902">CVE-2026-48902</a><span class="proj">Joomla CMS</span></p>
           <h3>Password and username reset links were created over plain HTTP</h3>
           <p class="d">The record credits <bdi>@ZeroXJacks</bdi> as the finder.</p>
-          <p class="src"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48902">nvd.nist.gov · CVE-2026-48902</a><span class="u">https://nvd.nist.gov/vuln/detail/CVE-2026-48902</span></p>
+          <p class="src print-only"><span class="u">https://nvd.nist.gov/vuln/detail/CVE-2026-48902</span></p>
         </div>
       </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-05-26">2026-05-26</time></div>
         <div class="type">CVE</div>
@@ -765,9 +706,10 @@
           <p class="head"><a class="id mono" href="https://nvd.nist.gov/vuln/detail/CVE-2026-48901">CVE-2026-48901</a><span class="proj">Joomla CMS</span></p>
           <h3>The <span class="mono">InputFilter::getInstance()</span> cache key left out a security-relevant parameter</h3>
           <p class="d">The record credits <bdi>@ZeroXJacks</bdi> as the finder.</p>
-          <p class="src"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-48901">nvd.nist.gov · CVE-2026-48901</a><span class="u">https://nvd.nist.gov/vuln/detail/CVE-2026-48901</span></p>
+          <p class="src print-only"><span class="u">https://nvd.nist.gov/vuln/detail/CVE-2026-48901</span></p>
         </div>
       </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-05-18">2026-05-18</time></div>
         <div class="type">CVE</div>
@@ -775,9 +717,10 @@
           <p class="head"><a class="id mono" href="https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-3pgc-xqg9-cfr6">CVE-2026-27891</a><span class="proj">FacturaScripts</span></p>
           <h3>Zip Slip in the plugin upload, leading to code execution</h3>
           <p class="d">Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-3pgc-xqg9-cfr6">github.com/NeoRazorX/facturascripts</a><span class="u">https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-3pgc-xqg9-cfr6</span></p>
+          <p class="src print-only"><span class="u">https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-3pgc-xqg9-cfr6</span></p>
         </div>
       </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-05-14">2026-05-14</time></div>
         <div class="type">CVE</div>
@@ -785,9 +728,10 @@
           <p class="head"><a class="id mono" href="https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-33p6-5jxp-p3x4">CVE-2026-45369</a><span class="proj">python-utcp</span></p>
           <h3>Command injection in the CLI protocol argument substitution</h3>
           <p class="d">Credit line: <bdi>Reported by <bdi>@ZeroXJacks</bdi></bdi>.</p>
-          <p class="src"><a href="https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-33p6-5jxp-p3x4">github.com/universal-tool-calling-protocol/python-utcp</a><span class="u">https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-33p6-5jxp-p3x4</span></p>
+          <p class="src print-only"><span class="u">https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-33p6-5jxp-p3x4</span></p>
         </div>
       </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-05-14">2026-05-14</time></div>
         <div class="type">CVE</div>
@@ -795,14 +739,10 @@
           <p class="head"><a class="id mono" href="https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-5v57-8rxj-3p2r">CVE-2026-45370</a><span class="proj">python-utcp</span></p>
           <h3>The whole process environment was passed to every CLI subprocess</h3>
           <p class="d">Credit line: <bdi>Reported by <bdi>@ZeroXJacks</bdi></bdi>.</p>
-          <p class="src"><a href="https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-5v57-8rxj-3p2r">github.com/universal-tool-calling-protocol/python-utcp</a><span class="u">https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-5v57-8rxj-3p2r</span></p>
+          <p class="src print-only"><span class="u">https://github.com/universal-tool-calling-protocol/python-utcp/security/advisories/GHSA-5v57-8rxj-3p2r</span></p>
         </div>
       </li>
-      </ol>
-    </section>
-    <section class="month">
-      <h2 class="mhead"><span class="m">April 2026</span><span class="c">2 entries</span></h2>
-      <ol class="rows">
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-04-01">2026-04-01</time></div>
         <div class="type">CVE</div>
@@ -810,9 +750,10 @@
           <p class="head"><a class="id mono" href="https://github.com/onnx/onnx/security/advisories/GHSA-538c-55jv-c5g9">CVE-2026-34445</a><span class="proj">ONNX</span></p>
           <h3>Object properties overwritten from untrusted model metadata</h3>
           <p class="d">Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/onnx/onnx/security/advisories/GHSA-538c-55jv-c5g9">github.com/onnx/onnx</a><span class="u">https://github.com/onnx/onnx/security/advisories/GHSA-538c-55jv-c5g9</span></p>
+          <p class="src print-only"><span class="u">https://github.com/onnx/onnx/security/advisories/GHSA-538c-55jv-c5g9</span></p>
         </div>
       </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-04-01">2026-04-01</time></div>
         <div class="type">CVE</div>
@@ -820,14 +761,10 @@
           <p class="head"><a class="id mono" href="https://github.com/onnx/onnx/security/advisories/GHSA-cmw6-hcpp-c6jp">CVE-2026-34446</a><span class="proj">ONNX</span></p>
           <h3>Arbitrary file read through a hardlink bypass in <span class="mono">ExternalData</span> handling</h3>
           <p class="d">Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/onnx/onnx/security/advisories/GHSA-cmw6-hcpp-c6jp">github.com/onnx/onnx</a><span class="u">https://github.com/onnx/onnx/security/advisories/GHSA-cmw6-hcpp-c6jp</span></p>
+          <p class="src print-only"><span class="u">https://github.com/onnx/onnx/security/advisories/GHSA-cmw6-hcpp-c6jp</span></p>
         </div>
       </li>
-      </ol>
-    </section>
-    <section class="month">
-      <h2 class="mhead"><span class="m">March 2026</span><span class="c">2 entries</span></h2>
-      <ol class="rows">
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-03-23">2026-03-23</time></div>
         <div class="type">CVE</div>
@@ -835,9 +772,10 @@
           <p class="head"><a class="id mono" href="https://github.com/WWBN/AVideo/security/advisories/GHSA-8p2x-5cpm-qrqw">CVE-2026-33690</a><span class="proj">AVideo</span></p>
           <h3>IP spoofing through untrusted HTTP headers in <span class="mono">getRealIpAddr()</span></h3>
           <p class="d">Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/WWBN/AVideo/security/advisories/GHSA-8p2x-5cpm-qrqw">github.com/WWBN/AVideo</a><span class="u">https://github.com/WWBN/AVideo/security/advisories/GHSA-8p2x-5cpm-qrqw</span></p>
+          <p class="src print-only"><span class="u">https://github.com/WWBN/AVideo/security/advisories/GHSA-8p2x-5cpm-qrqw</span></p>
         </div>
       </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-03-18">2026-03-18</time></div>
         <div class="type">CVE</div>
@@ -845,14 +783,10 @@
           <p class="head"><a class="id mono" href="https://github.com/onnx/onnx/security/advisories/GHSA-hqmj-h5c6-369m">CVE-2026-28500</a><span class="proj">ONNX</span></p>
           <h3><span class="mono">silent=True</span> in <span class="mono">onnx.hub.load()</span> turned off the security warnings</h3>
           <p class="d">Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/onnx/onnx/security/advisories/GHSA-hqmj-h5c6-369m">github.com/onnx/onnx</a><span class="u">https://github.com/onnx/onnx/security/advisories/GHSA-hqmj-h5c6-369m</span></p>
+          <p class="src print-only"><span class="u">https://github.com/onnx/onnx/security/advisories/GHSA-hqmj-h5c6-369m</span></p>
         </div>
       </li>
-      </ol>
-    </section>
-    <section class="month">
-      <h2 class="mhead"><span class="m">February 2026</span><span class="c">3 entries</span></h2>
-      <ol class="rows">
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-02-19">2026-02-19</time></div>
         <div class="type">CVE</div>
@@ -860,9 +794,10 @@
           <p class="head"><a class="id mono" href="https://github.com/parallax/jsPDF/security/advisories/GHSA-67pg-wm7f-q7fj">CVE-2026-25535</a><span class="proj">jsPDF</span></p>
           <h3>Denial of service through malicious GIF dimensions passed to <span class="mono">addImage()</span></h3>
           <p class="d">Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/parallax/jsPDF/security/advisories/GHSA-67pg-wm7f-q7fj">github.com/parallax/jsPDF</a><span class="u">https://github.com/parallax/jsPDF/security/advisories/GHSA-67pg-wm7f-q7fj</span></p>
+          <p class="src print-only"><span class="u">https://github.com/parallax/jsPDF/security/advisories/GHSA-67pg-wm7f-q7fj</span></p>
         </div>
       </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-02-19">2026-02-19</time></div>
         <div class="type">CVE</div>
@@ -870,9 +805,10 @@
           <p class="head"><a class="id mono" href="https://github.com/parallax/jsPDF/security/advisories/GHSA-9vjf-qc39-jprp">CVE-2026-25755</a><span class="proj">jsPDF</span></p>
           <h3>PDF object injection through unsanitised <span class="mono">addJS</span> input</h3>
           <p class="d">Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/parallax/jsPDF/security/advisories/GHSA-9vjf-qc39-jprp">github.com/parallax/jsPDF</a><span class="u">https://github.com/parallax/jsPDF/security/advisories/GHSA-9vjf-qc39-jprp</span></p>
+          <p class="src print-only"><span class="u">https://github.com/parallax/jsPDF/security/advisories/GHSA-9vjf-qc39-jprp</span></p>
         </div>
       </li>
+      
       <li class="row rise">
         <div class="date"><time datetime="2026-02-06">2026-02-06</time></div>
         <div class="type">CVE</div>
@@ -880,11 +816,97 @@
           <p class="head"><a class="id mono" href="https://github.com/adonisjs/core/security/advisories/GHSA-xx9g-fh25-4q64">CVE-2026-25762</a><span class="proj">@adonisjs/bodyparser</span></p>
           <h3>Unbounded memory buffering in multipart file handling</h3>
           <p class="d">Denial of service. Credit line <bdi>ZeroXJacks, reporter</bdi>.</p>
-          <p class="src"><a href="https://github.com/adonisjs/core/security/advisories/GHSA-xx9g-fh25-4q64">github.com/adonisjs/core</a><span class="u">https://github.com/adonisjs/core/security/advisories/GHSA-xx9g-fh25-4q64</span></p>
+          <p class="src print-only"><span class="u">https://github.com/adonisjs/core/security/advisories/GHSA-xx9g-fh25-4q64</span></p>
         </div>
       </li>
+      
       </ol>
     </section>
+    <section class="sec" id="projects">
+      <h2 class="sec-head"><span class="m">Projects</span><span class="c">3 projects</span></h2>
+      <ol class="rows">
+      <li class="row rise">
+        <div class="date"><time datetime="2026-12-09">2026-12-09</time></div>
+        <div class="type">Code</div>
+        <div class="body">
+          <p class="head"><a class="id mono" href="https://traceon-two.vercel.app">Traceon</a><span class="proj">traceon-two.vercel.app</span></p>
+          <h3>Every link is measured before it is opened, with consent split by category</h3>
+          <p class="d">A web app for link intelligence: the snapshot states its own limits, consent is split by category, and roles are set by an administrator.</p>
+          <p class="src print-only"><span class="u">https://traceon-two.vercel.app</span></p>
+        </div>
+      </li>
+      
+      <li class="row rise">
+        <div class="date"><time datetime="2026-12-02">2026-12-02</time></div>
+        <div class="type">Code</div>
+        <div class="body">
+          <p class="head"><a class="id mono" href="https://github.com/ZeroXJacks/jx-forensics">JX Forensics</a><span class="proj">0.9.3</span></p>
+          <h3>NTFS deleted-file recovery that shows what a file was, and whether its data survived, before anything is extracted</h3>
+          <p class="d">Reads the MFT and rebuilds the original path from the USN journal, so it can say where a file lived even after the folder itself was deleted. Free edition, Apache-2.0, Windows and Linux.</p>
+          <p class="src"><span class="u">https://github.com/ZeroXJacks/jx-forensics</span><a href="https://jx-forensics.pages.dev/">jx-forensics.pages.dev</a><span class="u">https://jx-forensics.pages.dev/</span></p>
+        </div>
+      </li>
+      
+      <li class="row rise">
+        <div class="date"><time datetime="2026-11-30">2026-11-30</time></div>
+        <div class="type">Code</div>
+        <div class="body">
+          <p class="head"><a class="id mono" href="https://github.com/een-oss/Ara">ARA</a><span class="proj">een-oss/Ara</span></p>
+          <h3>An Arabic-first assistant that runs the model on the phone, offline</h3>
+          <p class="d">A Rust core with a thin Kotlin/Compose layer above it. Source is public on GitHub, with tagged APK builds.</p>
+          <p class="src print-only"><span class="u">https://github.com/een-oss/Ara</span></p>
+        </div>
+      </li>
+      
+      </ol>
+    </section>
+    <section class="sec" id="math">
+      <h2 class="sec-head"><span class="m">Mathematics</span><span class="c">3 entries</span></h2>
+      <ol class="rows">
+      <li class="row rise">
+        <div class="date"><time datetime="2026-12-02">2026-12-02</time></div>
+        <div class="type">Math</div>
+        <div class="body">
+          <p class="head"><a class="id mono" href="https://research.ibm.com/blog/ponder-this-december-2026">Big Fish</a><span class="proj">IBM Research · Ponder This</span></p>
+          <h3>Ponder This, December 2026: Big Fish</h3>
+          <p class="d">Listed among the solvers for the December 2026 challenge, dated 2 December 2026. His line carries no bonus asterisk.</p>
+          <p class="src print-only"><span class="u">https://research.ibm.com/blog/ponder-this-december-2026</span></p>
+        </div>
+      </li>
+      
+      <li class="row rise">
+        <div class="date"><time datetime="2026-11-29">2026-11-29</time></div>
+        <div class="type">Math</div>
+        <div class="body">
+          <p class="head"><a class="id mono" href="https://research.ibm.com/blog/ponder-this-november-2026">The SumSum</a><span class="proj">IBM Research · Ponder This</span></p>
+          <h3>Ponder This, November 2026: The SumSum</h3>
+          <p class="d">Listed among the solvers for the November 2026 challenge, dated 29 November 2026, with the bonus asterisk on his line.</p>
+          <p class="src print-only"><span class="u">https://research.ibm.com/blog/ponder-this-november-2026</span></p>
+        </div>
+      </li>
+      
+      <li class="row rise">
+        <div class="date"><time datetime="2026-11-29">2026-11-29</time></div>
+        <div class="type">Math</div>
+        <div class="body">
+          <p class="head"><a class="id mono" href="https://oeis.org/A053773">A053773</a><span class="proj">OEIS</span></p>
+          <h3>a(12) to a(15) and a formula for the number of n×n binary matrices with X^8 = I</h3>
+          <p class="d">The entry is approved; EXTENSIONS credits the extension and FORMULA credits the formula to him.</p>
+          <p class="src print-only"><span class="u">https://oeis.org/A053773</span></p>
+        </div>
+      </li>
+      
+      </ol>
+    </section>
+    <section class="sec" id="contact">
+      <h2 class="sec-head"><span class="m">Contact</span></h2>
+      <div class="contact">
+        <div class="c-row"><span class="k">Email</span><a href="mailto:zeroxjacks@gmail.com">zeroxjacks@gmail.com</a></div>
+        <div class="c-row"><span class="k">GitHub</span><a href="https://github.com/ZeroXJacks">github.com/ZeroXJacks</a></div>
+        <div class="c-row"><span class="k">OEIS</span><a href="https://oeis.org/A053773">oeis.org/A053773</a></div>
+      </div>
+    </section>
+    </div>
   </div>
 </main>
 
@@ -901,11 +923,13 @@
       </div>
       <div class="foot-meta">
         <div><a href="https://github.com/ZeroXJacks">github.com/ZeroXJacks</a></div>
-        <div>2026-12-13</div>
+        <div>2026-12-14</div>
       </div>
     </div>
   </div>
 </footer>
+
+
 
 <script src="../script.js" defer></script>
 </body>

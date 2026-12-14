@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An unauthenticated admin route in Lookyloo exposed every private capture — Ibrahim Zein</title>
+<meta name="description" content="CVE-2026-146430: Lookyloo 1.43.2 handed out an access seed for captures that were already private, from a route that asked who was calling.">
+<meta name="author" content="Ibrahim Zein">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://dev.to/zeroxjacks/an-unauthenticated-admin-route-in-lookyloo-exposed-every-private-capture-4eop">
+<link rel="alternate" hreflang="ar" href="https://zeroxjacks.github.io/articles/">
+<link rel="alternate" hreflang="en" href="https://zeroxjacks.github.io/en/articles/">
+<link rel="alternate" hreflang="x-default" href="https://zeroxjacks.github.io/articles/">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2EEE4">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ibrahim Zein — record of work">
+<meta property="og:title" content="An unauthenticated admin route in Lookyloo exposed every private capture — Ibrahim Zein">
+<meta property="og:description" content="CVE-2026-146430: Lookyloo 1.43.2 handed out an access seed for captures that were already private, from a route that asked who was calling.">
+<meta property="og:url" content="https://zeroxjacks.github.io/articles/lookyloo-captureprivate-seed/">
+<meta property="og:image" content="https://zeroxjacks.github.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An unauthenticated admin route in Lookyloo exposed every private capture — Ibrahim Zein">
+<meta name="twitter:description" content="CVE-2026-146430: Lookyloo 1.43.2 handed out an access seed for captures that were already private, from a route that asked who was calling.">
+<meta name="twitter:image" content="https://zeroxjacks.github.io/og.png">
+<!-- Canonical points at the DEV Community original while this page is a republication.
+     Change it to https://zeroxjacks.github.io/articles/lookyloo-captureprivate-seed/ once this page is the primary. -->
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:author" content="Ibrahim Zein">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600&display=swap">
+<link rel="stylesheet" href="../../styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "An unauthenticated admin route in Lookyloo exposed every private capture",
+ "datePublished": "2026-12-08",
+ "inLanguage": "en",
+ "author": {"@type": "Person", "name": "Ibrahim Zein", "url": "https://zeroxjacks.github.io/"},
+ "mainEntityOfPage": "https://zeroxjacks.github.io/articles/lookyloo-captureprivate-seed/",
+ "isBasedOn": "https://dev.to/zeroxjacks/an-unauthenticated-admin-route-in-lookyloo-exposed-every-private-capture-4eop"
+}
+</script>
+</head>
+<body>
+<a class="sr" href="#art">Skip to the article</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="lockup" href="../../">Ibrahim Zein <span>/ record</span></a>
+    <div class="head-end">
+      <a class="nav-link" href="../../articles/">Articles</a>
+      <button class="print-btn" type="button">Print</button>
+      <nav class="lang" aria-label="Language"><a href="../../articles/" hreflang="ar" lang="ar">العربية</a><a href="../../en/articles/" hreflang="en" lang="en" aria-current="page">English</a></nav>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <div class="wrap art-wrap">
+    <p class="art-back"><a href="../../en/articles/">← Articles</a></p>
+    <article id="art">
+      <header class="art-head">
+        <p class="kicker">Article</p>
+        <h1>An unauthenticated admin route in Lookyloo exposed every private capture</h1>
+        <p class="art-meta"><time datetime="2026-12-08">8 December 2026</time><span>CVE-2026-146430</span><span>English</span></p>
+      </header>
+      <div class="prose">
+<p>CVE-2026-146430 (GCVE-1-2026-20381), CIRCL disclosure 79</p>
+
+<p>Lookyloo is CIRCL's capture tool for phishing investigations. You give it a URL, it loads the page in a headless browser, and it keeps what it saw: the HAR with request and response bodies, the HTML, a screenshot, cookies and storage state. Investigators pass those captures to each other, and sometimes they mark one private first.</p>
+
+<p>The access model is a seed. A capture is identified by a UUID, but the UUID is not the secret. The seed is. You pass it as <code>?seed=...</code>, and if it is valid the capture opens. There is no account check standing behind that, and no per-capture access list. Issuing a seed is the whole act of granting access.</p>
+
+<p>That model holds up as long as seeds only go to someone who is entitled to the capture.</p>
+
+<h2>The gap</h2>
+
+<p>In Lookyloo 1.43.2, the latest tagged release at the time, the route that makes a capture private is <code>POST /admin/&lt;uuid&gt;/private</code>, handled by the <code>CapturePrivate</code> class in <code>website/web/genericapi.py</code>. It takes a capture UUID, calls <code>change_visibility(capture_uuid, visibility='private')</code>, and returns the seed that call produces.</p>
+
+<p>Nothing in front of it asks who you are. No session check, no ownership check, no check that the capture was public when the request arrived. The word <code>admin</code> in the path is the only thing about the route that suggests a privileged caller, and a path prefix is not a check.</p>
+
+<p>So the request is one unauthenticated POST with a UUID in it. The response is a valid seed for that capture. A GET with <code>?seed=</code> returns the HAR, the HTML, the screenshot, the cookies.</p>
+
+<p>Two details made it worse than a missing decorator. The first is that it worked on captures that were already private: the handler never looked at the current visibility, so it minted a fresh seed at exactly the point where the capture was meant to be closed. The second is that the owner's seed kept working, so nothing looked broken from the inside. This was not an outage anyone would notice. It was a read.</p>
+
+<figure>
+  <img src="img/fig-1.png" width="1200" height="855"
+       alt="Figure 1: an unauthenticated POST returns a seed that reads the capture" loading="lazy" decoding="async">
+  <figcaption>Figure 1: request path</figcaption>
+</figure>
+
+<p>The precondition is knowing the UUID, and I want to be exact about that, because it decides how bad this is. UUIDs are not enumerable through the API. But a UUID is not a secret either. It turns up in links pasted into tickets and chat, in the history of anyone who viewed the capture while it was still public, in proxy and server logs, and in browser history on an analyst's own machine. During a live phishing investigation the UUID gets passed around between analysts on purpose.</p>
+
+<h2>What it meant on a real instance</h2>
+
+<p>On a single-user laptop this is a bug with no attacker. On an instance run for a team, the private flag was doing less than everyone assumed.</p>
+
+<p>Anybody who learned a UUID could read the capture without an account and without leaving anything behind that identifies them as a user. The contents of a private capture are usually the most sensitive material in the case: the phishing page's response bodies, the cookies it set, the storage state of the site that was captured. With <code>default_private</code> set, that is the ordinary condition rather than an edge case: every capture is private from the moment it exists.</p>
+
+<p>Figure 2 puts the checks side by side. <code>CapturePublic</code> and <code>CaptureRemove</code> in the same module require authentication. <code>CapturePrivate</code> did not, and it did not check ownership or current state either.</p>
+
+<figure>
+  <img src="img/fig-2.png" width="1200" height="735"
+       alt="Figure 2: the three checks a private-capture route needs, and what this one did" loading="lazy" decoding="async">
+  <figcaption>Figure 2: checks compared</figcaption>
+</figure>
+
+<h2>How I found it</h2>
+
+<p>I was working on how Lookyloo shares a capture in the 1.43.2 release. The <code>CapturePrivate</code> handler is where the behaviour did not hold together: it hands back a seed after setting the capture private, without checking whether the capture was already private or who was asking. That was the whole of it, and it was worth reporting.</p>
+
+<h2>What happened after the report</h2>
+
+<p>I reported it to CIRCL on 2026-12-04, after reproducing it myself. The report described the route, the missing checks, the impact on instances that use private captures, and two ways to close it: require authentication on the handler as the neighbouring handlers do, and refuse to issue a seed when the capture is already private. CIRCL published the report as disclosure 79 on their vulnerability-lookup instance and assigned a CVE.</p>
+
+<p>The record is CVE-2026-146430, with CIRCL as the CNA, published 2026-12-07. It scores 9.2 under CVSS 4.0, with the vector <code>AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N</code>, and classifies the defect as CWE-306 (missing authentication for a critical function) and CWE-862 (missing authorization). The same finding is tracked as GCVE-1-2026-20381, disclosed 2026-12-07, with credit to @zeroxjacks. The record names no fixed version.</p>
+
+<p>The fix is commit <code>635defddac44e96b312db744bc99361d9af79404</code>. <code>CapturePrivate</code> now looks the capture up through <code>capture_cache()</code> with the seed the session already holds for it, and the code's own comment says that lookup fails when the capture is private and the seed is missing. If the capture is private and the session does know a seed, the handler calls <code>add_seed()</code> on the existing capture instead of going through <code>change_visibility()</code>. The error path stopped putting the exception text into the response: it logs a warning and returns a fixed message.</p>
+
+<p>The record is explicit about what the patch did not do: no authentication decorator was added to the route, and no ownership check. What closes the reported case is the privacy-state check plus the session-aware lookup, because a stranger holding only a UUID now fails in the lookup instead of being handed a token.</p>
+
+<figure>
+  <img src="img/fig-3.png" width="1200" height="750"
+       alt="Figure 3: the request path before and after commit 635defddac44e" loading="lazy" decoding="async">
+  <figcaption>Figure 3: before and after</figcaption>
+</figure>
+
+<h2>If you run Lookyloo</h2>
+
+<p>Patch to <code>635defddac44e96b312db744bc99361d9af79404</code>, or to a release that contains it. The CVE record names no fixed version, so compare the release you are on against that commit rather than assuming a version number is safe.</p>
+
+<p>If you cannot patch today, put authentication in front of <code>POST /admin/&lt;uuid&gt;/private</code> at the proxy, and rotate the seed on any private capture whose contents would matter if they were read.</p>
+
+<h2>The lesson</h2>
+
+<p>Admin-shaped routes get trusted by the people who write them: the path prefix, the neighbouring handlers, the fact that the UI only draws the button for a logged-in user, all of it reads like authorization and none of it is. Authorization is a check inside the handler, on the server, against the caller and the state of the object. This one issued a credential without asking what state the object was already in, and one comparison against the current visibility would have kept it out of a stranger's hands.</p>
+      </div>
+      <footer class="art-foot">
+        <p>First published on <a href="https://dev.to/zeroxjacks/an-unauthenticated-admin-route-in-lookyloo-exposed-every-private-capture-4eop">DEV Community</a> on 8 December 2026. The public record is <a href="https://vulnerability.circl.lu/disclosure/161b9ff5-62fa-46f8-9658-02bfe7a5b58d">CIRCL disclosure 79</a>, and the entry sits on the <a href="../../">record of work</a> as CVE-2026-146430.</p>
+      </footer>
+    </article>
+  </div>
+</main>
+<footer class="site-foot wrap">
+  <div class="foot-grid">
+    <div>
+      <h2>About this page</h2>
+      <p>Articles are listed newest first, one page each. Nothing here is published elsewhere under a different claim.</p>
+    </div>
+    <div>
+      <div class="dl">
+        <a href="../../articles/">المقالات</a>
+        <a href="../../en/articles/">Articles (EN)</a>
+      </div>
+      <div class="foot-meta">
+        <div><a href="https://github.com/ZeroXJacks">github.com/ZeroXJacks</a></div>
+        <div>2026-12-14</div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="../../script.js" defer></script>
+</body>
+</html>
