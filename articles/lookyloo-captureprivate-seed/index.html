@@ -11,8 +11,8 @@
 <link rel="alternate" hreflang="ar" href="https://zeroxjacks.github.io/articles/">
 <link rel="alternate" hreflang="en" href="https://zeroxjacks.github.io/en/articles/">
 <link rel="alternate" hreflang="x-default" href="https://zeroxjacks.github.io/articles/">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F2EEE4">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14120D">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ibrahim Zein — record of work">
 <meta property="og:title" content="An unauthenticated admin route in Lookyloo exposed every private capture — Ibrahim Zein">
@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600&display=swap">
 <link rel="stylesheet" href="../../styles.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>(function(){var r=document.documentElement;r.classList.add("js");var s="dark";try{var v=localStorage.getItem("iz-theme");if(v==="light"||v==="dark")s=v}catch(e){}r.setAttribute("data-theme",s);})()</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -59,6 +59,7 @@
     <a class="lockup" href="../../">Ibrahim Zein <span>/ record</span></a>
     <div class="head-end">
       <a class="nav-link" href="../../articles/">Articles</a>
+      <button class="theme-btn" type="button" data-dark="Dark" data-light="Light" aria-label="Dark mode"><span>Light</span></button>
       <button class="print-btn" type="button">Print</button>
       <nav class="lang" aria-label="Language"><a href="../../articles/" hreflang="ar" lang="ar">العربية</a><a href="../../en/articles/" hreflang="en" lang="en" aria-current="page">English</a></nav>
     </div>
@@ -92,7 +93,7 @@
 
 <p>Two details made it worse than a missing decorator. The first is that it worked on captures that were already private: the handler never looked at the current visibility, so it minted a fresh seed at exactly the point where the capture was meant to be closed. The second is that the owner's seed kept working, so nothing looked broken from the inside. This was not an outage anyone would notice. It was a read.</p>
 
-<figure>
+<figure class="plate">
   <img src="img/fig-1.png" width="1200" height="855"
        alt="Figure 1: an unauthenticated POST returns a seed that reads the capture" loading="lazy" decoding="async">
   <figcaption>Figure 1: request path</figcaption>
@@ -108,7 +109,7 @@
 
 <p>Figure 2 puts the checks side by side. <code>CapturePublic</code> and <code>CaptureRemove</code> in the same module require authentication. <code>CapturePrivate</code> did not, and it did not check ownership or current state either.</p>
 
-<figure>
+<figure class="plate">
   <img src="img/fig-2.png" width="1200" height="735"
        alt="Figure 2: the three checks a private-capture route needs, and what this one did" loading="lazy" decoding="async">
   <figcaption>Figure 2: checks compared</figcaption>
@@ -128,7 +129,7 @@
 
 <p>The record is explicit about what the patch did not do: no authentication decorator was added to the route, and no ownership check. What closes the reported case is the privacy-state check plus the session-aware lookup, because a stranger holding only a UUID now fails in the lookup instead of being handed a token.</p>
 
-<figure>
+<figure class="plate">
   <img src="img/fig-3.png" width="1200" height="750"
        alt="Figure 3: the request path before and after commit 635defddac44e" loading="lazy" decoding="async">
   <figcaption>Figure 3: before and after</figcaption>

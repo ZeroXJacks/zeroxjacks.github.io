@@ -15,6 +15,34 @@
     printBtn.addEventListener('click', function () { window.print(); });
   }
 
+  /* ---- theme ----
+     The head script has already set data-theme from storage or the system.
+     This only flips it, remembers the choice, and keeps the button honest:
+     the label is the mode you would switch to. */
+  var themeBtn = document.querySelector('.theme-btn');
+  function paintTheme() {
+    var dark = root.getAttribute('data-theme') !== 'light';
+    if (themeBtn) {
+      var next = themeBtn.getAttribute(dark ? 'data-light' : 'data-dark');
+      var span = themeBtn.querySelector('span');
+      if (span) span.textContent = next;
+      themeBtn.setAttribute('aria-label', (themeBtn.getAttribute(dark ? 'data-light' : 'data-dark')) || next);
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      themeBtn.setAttribute('title', dark ? 'Light mode' : 'Dark mode');
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#14120D' : '#F2EEE4');
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') !== 'light';
+      root.setAttribute('data-theme', dark ? 'light' : 'dark');
+      try { localStorage.setItem('iz-theme', dark ? 'light' : 'dark'); } catch (e) {}
+      paintTheme();
+    });
+  }
+  paintTheme();
+
   /* ---- motion ---- */
   var calm = reduce.matches || !('IntersectionObserver' in window);
   var armed = false;
