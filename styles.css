@@ -37,7 +37,7 @@ html[data-theme="light"]{
   --ink-2:#4C463A;
   --ink-3:#6A6252;
   --spot:#1F5FBF;
-  --head-bg:rgba(23,19,15,.96);
+  --head-bg:rgba(242,238,228,.96);
 }
 .theme-btn{background:transparent;border:1px solid var(--line-2);border-radius:var(--r);
   height:26px;padding-inline:8px;font-family:var(--font-ui);font-size:11px;font-weight:500;
@@ -344,7 +344,7 @@ html[lang="en"] .art-head h1{font-family:var(--font-ui);font-weight:600;letter-s
 .prose h2{font-size:20px;font-weight:700;margin-block:36px 12px;letter-spacing:-.005em}
 html[lang="en"] .prose h2{font-weight:600}
 .prose code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-1);border:1px solid var(--line);color:var(--spot);
-  border-radius:2px;padding:1px 5px;unicode-bidi:isolate;direction:ltr;display:inline-block}
+  border-radius:2px;padding:1px 5px;unicode-bidi:isolate;direction:ltr;display:inline-block;max-width:100%;overflow-wrap:anywhere}
 html[lang="ar"] .prose code{display:inline;padding:0 4px;white-space:nowrap}
 .mono.nw{white-space:nowrap}
 .prose ul{margin-block:0 19px;padding-inline-start:22px;font-size:15.5px;line-height:1.8}

@@ -21,12 +21,12 @@
   </url>
   <url>
     <loc>https://zeroxjacks.github.io/iz-record-ar.pdf</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://zeroxjacks.github.io/iz-record-en.pdf</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -44,15 +44,5 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ar" href="https://zeroxjacks.github.io/articles/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://zeroxjacks.github.io/en/articles/"/>
-  </url>
-  <url>
-    <loc>https://zeroxjacks.github.io/articles/lookyloo-captureprivate-seed/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://zeroxjacks.github.io/articles/jspdf-three-cves/</loc>
-    <lastmod>2026-02-22</lastmod>
-    <priority>0.7</priority>
   </url>
 </urlset>
